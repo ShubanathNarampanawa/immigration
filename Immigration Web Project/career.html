@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Opportunities – Apex-Trust-Ardent Immigration Inc.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+  <style>
+    /* Culture section */
+    .culture-section {
+      padding: 70px 0;
+      background: var(--bg2);
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .culture-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform var(--transition);
+    }
+
+    .culture-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .culture-card i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    [data-theme="dark"] .culture-card i {
+      color: var(--primary-light);
+    }
+
+    .culture-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .culture-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Jobs section */
+    .jobs-section {
+      padding: 70px 0;
+    }
+
+    .jobs-filter {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border: 2px solid var(--border);
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--card-bg);
+      color: var(--text);
+      transition: all var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .job-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+      margin-bottom: 18px;
+    }
+
+    .job-card:hover {
+      border-color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .job-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .job-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .job-tag {
+      background: var(--bg2);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .job-tag.remote {
+      background: rgba(46, 204, 113, 0.1);
+      color: var(--success);
+    }
+
+    .job-tag.urgent {
+      background: rgba(230, 57, 70, 0.1);
+      color: var(--accent);
+    }
+
+    .job-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .job-requirements {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .job-req {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .apply-btn {
+      padding: 10px 22px;
+      background: var(--primary);
+      color: white;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .apply-btn:hover {
+      background: var(--secondary);
+    }
+
+    .salary-range {
+      font-size: 0.82rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Application form */
+    .apply-section {
+      background: var(--bg2);
+      padding: 70px 0;
+    }
+
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .apply-info h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin-bottom: 14px;
+    }
+
+    .apply-info p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .perks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+
+    .perk i {
+      color: var(--success);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .apply-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .job-top {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="plane">
+        <i class="fa-solid fa-plane"></i>
+      </div>
+      <div class="runway"></div>
+      <p>Preparing Your Journey...</p>
+    </div>
+  </div>
+
+ <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html">Canada</a></li>
+        <li><a href="other-countries.html">Other Countries</a></li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html" class="active">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <style>
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      padding: 80px 20px;
+    }
+
+    /* Blurred background image */
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("img/download (1).jpg") center/cover no-repeat;
+      filter: blur(3px);
+      transform: scale(1.1);
+      z-index: 0;
+    }
+
+    /* Dark overlay (optional but improves text visibility) */
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    /* Content above background */
+    .page-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="fa-solid fa-briefcase" style="margin-right:12px"></i>Career Opportunities</h1>
+      <p>Join our passionate team and help people achieve their dreams of living and working abroad</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Career</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Culture -->
+  <section class="culture-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Culture</span>
+        <h2>Why Work With Us?</h2>
+        <p>Be part of a team that changes lives every single day</p>
+      </div>
+      <div class="culture-grid">
+        <div class="culture-card fade-in">
+          <i class="fa-solid fa-globe"></i>
+          <h4>Global Exposure</h4>
+          <p>Work with clients from across Sri Lanka and collaborate with offices in Canada, Australia, and the UK.</p>
+        </div>
+        <div class="culture-card fade-in">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h4>Continuous Learning</h4>
+          <p>Regular training, workshops, and access to international immigration law updates to keep your skills sharp.
+          </p>
+        </div>
+        <div class="culture-card fade-in">
+          <i class="fa-solid fa-chart-line"></i>
+          <h4>Career Growth</h4>
+          <p>Clear promotion pathways, mentorship programs, and support for professional certifications like RCIC.</p>
+        </div>
+        <div class="culture-card fade-in">
+          <i class="fa-solid fa-heart"></i>
+          <h4>Meaningful Work</h4>
+          <p>Every day you help real people and families achieve their dreams. Genuinely rewarding and impactful work.
+          </p>
+        </div>
+        <div class="culture-card fade-in">
+          <i class="fa-solid fa-laptop"></i>
+          <h4>Flexible Working</h4>
+          <p>Hybrid and remote work options available for eligible positions. Work-life balance is a core value here.
+          </p>
+        </div>
+        <div class="culture-card fade-in">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          <h4>Employee Wellbeing</h4>
+          <p>Competitive salaries, health benefits, annual bonuses, and team events to celebrate our collective success.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Listings -->
+  <section class="jobs-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Open Positions</span>
+        <h2>Current Job Openings</h2>
+        <p>Find your perfect role and join our growing team</p>
+      </div>
+
+      <div class="jobs-filter">
+        <button class="filter-btn active" onclick="filterJobs('all', this)">All Positions</button>
+        <button class="filter-btn" onclick="filterJobs('consulting', this)">Consulting</button>
+        <button class="filter-btn" onclick="filterJobs('legal', this)">Legal</button>
+        <button class="filter-btn" onclick="filterJobs('admin', this)">Admin</button>
+        <button class="filter-btn" onclick="filterJobs('remote', this)">Remote</button>
+      </div>
+
+      <div id="jobsList">
+        <div class="job-card fade-in" data-category="consulting">
+          <div class="job-top">
+            <div class="job-info">
+              <h3>Senior Immigration Consultant (RCIC)</h3>
+              <div class="job-tags">
+                <span class="job-tag">Full-Time</span>
+                <span class="job-tag">Colombo</span>
+                <span class="job-tag urgent">Urgent</span>
+              </div>
+              <div class="salary-range"><i class="fa-solid fa-money-bill"></i> LKR 150,000 – 250,000/month</div>
+            </div>
+            <a href="#applyForm" class="apply-btn" onclick="setJobTitle('Senior Immigration Consultant (RCIC)')">Apply
+              Now</a>
+          </div>
+          <p class="job-desc">We're seeking an experienced RCIC-certified immigration consultant to lead complex
+            Canadian immigration cases including Express Entry, PNP, and business immigration. You will manage a
+            portfolio of clients and mentor junior consultants.</p>
+          <div class="job-requirements">
+            <span class="job-req">RCIC Certification</span>
+            <span class="job-req">5+ years experience</span>
+            <span class="job-req">Express Entry expertise</span>
+            <span class="job-req">Client management</span>
+          </div>
+        </div>
+
+        <div class="job-card fade-in" data-category="legal">
+          <div class="job-top">
+            <div class="job-info">
+              <h3>Immigration Lawyer / Legal Advisor</h3>
+              <div class="job-tags">
+                <span class="job-tag">Full-Time</span>
+                <span class="job-tag">Colombo</span>
+              </div>
+              <div class="salary-range"><i class="fa-solid fa-money-bill"></i> LKR 180,000 – 300,000/month</div>
+            </div>
+            <a href="#applyForm" class="apply-btn" onclick="setJobTitle('Immigration Lawyer / Legal Advisor')">Apply
+              Now</a>
+          </div>
+          <p class="job-desc">Qualified attorney needed to handle immigration appeals, visa refusals, refugee law, and
+            deportation defense cases. You will represent clients at immigration tribunals and provide written legal
+            opinions for complex cases.</p>
+          <div class="job-requirements">
+            <span class="job-req">LLB (Hons) or above</span>
+            <span class="job-req">Bar Association membership</span>
+            <span class="job-req">Immigration law experience</span>
+            <span class="job-req">Appeals experience</span>
+          </div>
+        </div>
+
+        <div class="job-card fade-in" data-category="consulting">
+          <div class="job-top">
+            <div class="job-info">
+              <h3>Australia & New Zealand Migration Specialist</h3>
+              <div class="job-tags">
+                <span class="job-tag">Full-Time</span>
+                <span class="job-tag">Colombo</span>
+              </div>
+              <div class="salary-range"><i class="fa-solid fa-money-bill"></i> LKR 120,000 – 200,000/month</div>
+            </div>
+            <a href="#applyForm" class="apply-btn" onclick="setJobTitle('Australia & NZ Migration Specialist')">Apply
+              Now</a>
+          </div>
+          <p class="job-desc">MARA registered migration agent or equivalent required to handle Australian and New
+            Zealand immigration cases. Skilled migration, student visas, and partner visas are the primary focus areas.
+          </p>
+          <div class="job-requirements">
+            <span class="job-req">MARA registration</span>
+            <span class="job-req">3+ years experience</span>
+            <span class="job-req">Subclass 189/190 knowledge</span>
+          </div>
+        </div>
+
+        <div class="job-card fade-in" data-category="consulting remote">
+          <div class="job-top">
+            <div class="job-info">
+              <h3>Student Visa & Scholarship Coordinator</h3>
+              <div class="job-tags">
+                <span class="job-tag">Full-Time</span>
+                <span class="job-tag remote">Remote Available</span>
+              </div>
+              <div class="salary-range"><i class="fa-solid fa-money-bill"></i> LKR 80,000 – 130,000/month</div>
+            </div>
+            <a href="#applyForm" class="apply-btn" onclick="setJobTitle('Student Visa & Scholarship Coordinator')">Apply
+              Now</a>
+          </div>
+          <p class="job-desc">Manage student visa applications and scholarship guidance for A/L students,
+            undergraduates, and postgraduate candidates. Strong network with international universities is a plus.</p>
+          <div class="job-requirements">
+            <span class="job-req">Degree in any field</span>
+            <span class="job-req">Student visa knowledge</span>
+            <span class="job-req">University partnerships</span>
+            <span class="job-req">Excellent communication</span>
+          </div>
+        </div>
+
+        <div class="job-card fade-in" data-category="admin">
+          <div class="job-top">
+            <div class="job-info">
+              <h3>Client Relations Executive</h3>
+              <div class="job-tags">
+                <span class="job-tag">Full-Time</span>
+                <span class="job-tag">Colombo / Galle</span>
+              </div>
+              <div class="salary-range"><i class="fa-solid fa-money-bill"></i> LKR 60,000 – 90,000/month</div>
+            </div>
+            <a href="#applyForm" class="apply-btn" onclick="setJobTitle('Client Relations Executive')">Apply Now</a>
+          </div>
+          <p class="job-desc">First point of contact for new and existing clients. Handle inquiries, schedule
+            consultations, maintain CRM data, and ensure an excellent client experience from first contact through case
+            completion.</p>
+          <div class="job-requirements">
+            <span class="job-req">Diploma or Degree</span>
+            <span class="job-req">Sinhala & English</span>
+            <span class="job-req">CRM experience</span>
+            <span class="job-req">Customer service</span>
+          </div>
+        </div>
+
+        <div class="job-card fade-in" data-category="admin remote">
+          <div class="job-top">
+            <div class="job-info">
+              <h3>Digital Marketing Executive</h3>
+              <div class="job-tags">
+                <span class="job-tag">Full-Time</span>
+                <span class="job-tag remote">Hybrid</span>
+              </div>
+              <div class="salary-range"><i class="fa-solid fa-money-bill"></i> LKR 70,000 – 110,000/month</div>
+            </div>
+            <a href="#applyForm" class="apply-btn" onclick="setJobTitle('Digital Marketing Executive')">Apply Now</a>
+          </div>
+          <p class="job-desc">Manage social media, create immigration-related content, run paid ad campaigns, and
+            support lead generation through digital channels. Google Ads and Meta Ads experience required.</p>
+          <div class="job-requirements">
+            <span class="job-req">Degree in Marketing</span>
+            <span class="job-req">Social media management</span>
+            <span class="job-req">Google / Meta Ads</span>
+            <span class="job-req">Content creation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section class="apply-section" id="applyForm">
+    <div class="container">
+      <div class="apply-grid">
+        <div class="apply-info fade-in">
+          <span class="section-tag">Apply Now</span>
+          <h2>Submit Your Application</h2>
+          <p>Fill in the form to apply for your chosen position. Our HR team reviews all applications and will contact
+            shortlisted candidates within 5–7 working days.</p>
+          <div class="perks-list">
+            <div class="perk"><i class="fa-solid fa-check-circle"></i><span>Competitive salary & performance
+                bonuses</span></div>
+            <div class="perk"><i class="fa-solid fa-check-circle"></i><span>Health insurance coverage</span></div>
+            <div class="perk"><i class="fa-solid fa-check-circle"></i><span>Professional certification support (RCIC
+                etc.)</span></div>
+            <div class="perk"><i class="fa-solid fa-check-circle"></i><span>International exposure & career
+                growth</span></div>
+            <div class="perk"><i class="fa-solid fa-check-circle"></i><span>Flexible and hybrid work arrangements</span>
+            </div>
+            <div class="perk"><i class="fa-solid fa-check-circle"></i><span>Annual team retreats and celebrations</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-card fade-in">
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem;margin-bottom:20px"><i
+              class="fa-solid fa-file-pen" style="color:var(--primary);margin-right:8px"></i>Job Application Form</h3>
+          <form id="careerForm">
+            <div class="form-group"><label>Position Applied For *</label>
+              <input type="text" id="jobTitleInput" required placeholder="e.g. Senior Immigration Consultant" />
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Full Name *</label><input type="text" required
+                  placeholder="Your full name" /></div>
+              <div class="form-group"><label>Email Address *</label><input type="email" required
+                  placeholder="your@email.com" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Phone Number *</label><input type="tel" required
+                  placeholder="+94 77 XXX XXXX" /></div>
+              <div class="form-group"><label>Location</label><input type="text" placeholder="City, Province" /></div>
+            </div>
+            <div class="form-group"><label>Highest Qualification *</label>
+              <select required>
+                <option value="">Select</option>
+                <option>A/L (Advanced Level)</option>
+                <option>Diploma / Certificate</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>PhD / Doctorate</option>
+                <option>Professional Qualification (RCIC, LLB etc.)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Years of Experience *</label>
+                <select required>
+                  <option value="">Select</option>
+                  <option>0–1 year (Fresh graduate)</option>
+                  <option>1–3 years</option>
+                  <option>3–5 years</option>
+                  <option>5–10 years</option>
+                  <option>10+ years</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Current Salary (LKR)</label><input type="text" placeholder="e.g. 80,000" />
+              </div>
+            </div>
+            <div class="form-group"><label>Professional Certifications</label><input type="text"
+                placeholder="e.g. RCIC, MARA, LLB, OISC, etc." /></div>
+            <div class="form-group"><label>Cover Letter / Why Us? *</label><textarea required
+                placeholder="Tell us why you want to join Apex-Trust-Ardent and what makes you the ideal candidate for this role..."
+                style="min-height:110px"></textarea></div>
+            <div class="form-group"><label>Upload CV *</label>
+              <div class="file-upload"><input type="file" accept=".pdf,.doc,.docx" required />
+                <div class="file-upload-label"><i class="fa-solid fa-upload"></i> Upload your CV (PDF or Word format
+                  required)</div>
+              </div>
+            </div>
+          </form>
+          <button class="submit-btn" onclick="submitForm('careerForm','careerSuccess')">
+            <i class="fa-solid fa-paper-plane"></i> Submit Application
+          </button>
+          <div class="form-success" id="careerSuccess">
+            ✓ Application received! Our HR team will review your CV and contact you within 5–7 working days if you are
+            shortlisted.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Join our team and be part of a mission to help people achieve their dreams worldwide.</p>
+          <div class="social-links"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i
+                class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="canada.html">Canada</a></li>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="legal.html">Legal</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact HR</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-envelope"></i>hr@apextrust-ardent.com</li>
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">💼 Looking for a career at Apex-Trust-Ardent? I can tell you about our open positions
+          and requirements!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    function setJobTitle(title) {
+      const el = document.getElementById('jobTitleInput');
+      if (el) el.value = title;
+    }
+    function filterJobs(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#jobsList .job-card').forEach(card => {
+        if (cat === 'all' || card.dataset.category.includes(cat)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

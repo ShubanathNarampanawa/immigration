@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex-Trust-Ardent Immigration Inc – Global Immigration Consultancy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="icon" type="image/png" href="img/logo2.png">
+
+</head>
+
+<body>
+
+  <!-- Loading Indicator -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="plane">
+        <i class="fa-solid fa-plane"></i>
+      </div>
+      <div class="runway"></div>
+      <p>Preparing Your Journey...</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search services, visas, countries..."
+          onkeyup="searchServices(event)" />
+        <button onclick="triggerSearch()"><i class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li class="dropdown">
+          <a href="canada.html">Canada <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="canada.html#express-entry">Express Entry</a></li>
+            <li><a href="canada.html#provincial">Provincial Nominee</a></li>
+            <li><a href="canada.html#student">Student Visa</a></li>
+            <li><a href="canada.html#family">Family Sponsorship</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="other-countries.html">Other Countries <i class="fa-solid fa-chevron-down"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="other-countries.html#australia">Australia</a></li>
+            <li><a href="other-countries.html#uk">United Kingdom</a></li>
+            <li><a href="other-countries.html#newzealand">New Zealand</a></li>
+            <li><a href="other-countries.html#usa">United States</a></li>
+            <li><a href="other-countries.html#europe">Europe</a></li>
+          </ul>
+        </li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home"
+    style="    background-image: url(img/International\ Travel\ Requirements\ Guide\ 2026.jpg);">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-certificate"></i> RCIC Certified Consultancy</div>
+
+      <h1 class="hero-title">Opening Doors to<br><span class="highlight">Global Success</span></h1>
+
+      <p class="hero-subtitle">
+        Since 2005, we have been a trusted immigration consultancy guiding individuals, families,
+        and professionals toward successful journeys of living, studying, and working abroad.
+      </p>
+
+      <div class="hero-cta">
+        <a href="consultation.html" class="btn-primary">Book Free Consultation <i
+            class="fa-solid fa-arrow-right"></i></a>
+        <a href="about.html#success" class="btn-outline">View Success Stories</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="15000">0</span><span>+</span>
+          <p>Successful Cases</p>
+        </div>
+        <div class="stat"><span class="stat-num" data-target="20">0</span><span>+</span>
+          <p>Years Experience</p>
+        </div>
+        <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span>
+          <p>Success Rate</p>
+        </div>
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span>+</span>
+          <p>Countries Covered</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll"><i class="fa-solid fa-chevron-down"></i></div>
+
+  </section>
+
+  <!-- Accreditations -->
+  <section class="accreditations">
+    <div class="container">
+      <p class="acc-label">Certified & Accredited By</p>
+      <div class="acc-logos">
+        <div class="acc-item"><i class="fa-solid fa-shield-halved"></i><span>RCIC Canada</span></div>
+        <div class="acc-item"><i class="fa-solid fa-award"></i><span>MARA Australia</span></div>
+        <div class="acc-item"><i class="fa-solid fa-certificate"></i><span>OISC UK</span></div>
+        <div class="acc-item"><i class="fa-solid fa-building-columns"></i><span>Sri Lanka Bar</span></div>
+        <div class="acc-item"><i class="fa-solid fa-globe"></i><span>ICCRC Member</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotions / Advertisements -->
+  <section class="promotions" id="promotions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Latest Offers</span>
+        <h2>Ongoing Offers & Immigration Opportunities</h2>
+        <p>Discover exclusive immigration programs and scholarship opportunities available now.</p>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-card featured">
+          <div class="promo-badge">Free visa</div>
+          <div class="promo-icon"><i class="fa-solid fa-passport"></i></div>
+          <h3>Government-Sponsored Free Visa Programs</h3>
+          <p>Certain countries are currently offering zero-cost visa programs for
+            skilled workers. Submit your application before the deadline.
+          </p>
+          <div class="promo-countries">
+            <span>Portugal</span><span>Germany</span><span>Canada</span>
+          </div>
+          <a href="consultation.html" class="promo-btn">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge scholarship">Up to 70% Scholarship Available</div>
+          <div class="promo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Study Abroad for A/L Students</h3>
+          <p>Unlock up to 70% scholarships for undergraduate studies in Canada, Australia, and the UK for A/L
+            completers.</p>
+          <a href="other-countries.html" class="promo-btn">Explore Scholarships</a>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge nurse">Nurses Required</div>
+          <div class="promo-icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <h3>Fast-Track Migration for Trained Nurses</h3>
+          <p>Canada and the UK are actively seeking trained nurses. Benefit from priority processing through our
+            specialized program.</p>
+          <a href="canada.html" class="promo-btn">Learn More</a>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge phd">Master’s & Doctoral Studies</div>
+          <div class="promo-icon"><i class="fa-solid fa-flask"></i></div>
+          <h3>Postgraduate Scholarships</h3>
+          <p>Explore MSc, PhD, and short-term diploma programs with up to 70% scholarships. Limited seats available.</p>
+          <a href="consultation.html" class="promo-btn">Register Interest</a>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge quick">Fast Visa Processing</div>
+          <div class="promo-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Express Visa Countries</h3>
+          <p>Receive visa approval within 48–72 hours for selected countries, ideal for urgent travel and relocation
+            needs.</p>
+          <a href="other-countries.html" class="promo-btn">View Countries</a>
+        </div>
+        <div class="promo-card">
+          <div class="promo-badge family">Family Visa Services</div>
+          <div class="promo-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+          <h3>Family Sponsorship Programs</h3>
+          <p>Bring your family together abroad. We manage complete family sponsorship for Canada, Australia, and the UK.
+          </p>
+          <a href="canada.html#family" class="promo-btn">Start Process</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Core Services</span>
+        <h2>Our Migration Services</h2>
+        <p>Tailored immigration solutions for every step of your unique journey abroad.</p>
+      </div>
+      <div class="services-grid">
+        <a href="canada.html" class="service-card">
+          <div class="service-icon"><img src="https://flagcdn.com/ca.svg" alt="Canada" class="flag-icon" /></div>
+          <h3>Immigration to Canada</h3>
+          <p>We assist with Express Entry, PNP, student visas, family sponsorship, and citizenship applications.</p>
+          <span class="service-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="other-countries.html#australia" class="service-card">
+          <div class="service-icon"><img src="https://flagcdn.com/au.svg" alt="Australia" class="flag-icon" /></div>
+          <h3>Immigration to Australia</h3>
+          <p>We provide support for skilled migration, student visas, partner visas, and permanent residency pathways.
+          </p>
+          <span class="service-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="other-countries.html#uk" class="service-card">
+          <div class="service-icon"><img src="https://flagcdn.com/gb.svg" alt="UK" class="flag-icon" /></div>
+          <h3>Immigration to United Kingdom</h3>
+          <p>Complete support for Skilled Worker Visa, Student Route, Family Visa, and Indefinite Leave to Remain (ILR).
+          </p>
+          <span class="service-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="other-countries.html#newzealand" class="service-card">
+          <div class="service-icon"><img src="https://flagcdn.com/nz.svg" alt="New Zealand" class="flag-icon" /></div>
+          <h3>Immigration to New Zealand</h3>
+          <p>Complete support for Skilled Migrant Category, Work to Residence, and Student Visa pathways.</p>
+          <span class="service-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="other-countries.html#usa" class="service-card">
+          <div class="service-icon"><img src="https://flagcdn.com/us.svg" alt="USA" class="flag-icon" /></div>
+          <h3>Immigration to United States</h3>
+          <p>We provide support for H-1B, F-1 Student Visa, Green Card, and J-1 Exchange Visitor programs.</p>
+          <span class="service-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="legal.html" class="service-card legal-card">
+          <div class="service-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Legal Support Services</h3>
+          <p>We provide support for immigration appeals, visa refusals, refugee law, citizenship, and residency
+            services.</p>
+          <span class="service-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-us">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-text">
+          <span class="section-tag">Why Choose Us</span>
+
+          <h2>Building Your Global Future with Confidence</h2>
+
+          <p>
+            We provide reliable and transparent immigration solutions, guiding individuals and families
+            toward successful opportunities abroad with professional support at every step.
+          </p>
+
+          <div class="why-points">
+            <div class="why-point"><i class="fa-solid fa-check-circle"></i><span>Licensed Immigration Experts</span>
+            </div>
+            <div class="why-point"><i class="fa-solid fa-check-circle"></i><span>Tailored Visa & Migration
+                Solutions</span></div>
+            <div class="why-point"><i class="fa-solid fa-check-circle"></i><span>Complete Legal Assistance</span></div>
+            <div class="why-point"><i class="fa-solid fa-check-circle"></i><span>Proven High Approval Success</span>
+            </div>
+            <div class="why-point"><i class="fa-solid fa-check-circle"></i><span>Global Office Network Support</span>
+            </div>
+            <div class="why-point"><i class="fa-solid fa-check-circle"></i><span>Free Eligibility Assessment</span>
+            </div>
+          </div>
+
+          <a href="about.html" class="btn-primary">Learn More About Us</a>
+        </div>
+
+        <div class="why-visual">
+          <div class="why-card-grid">
+            <div class="mini-card"><i class="fa-solid fa-users"></i>
+              <h4>15,000+</h4>
+              <p>Successful Cases</p>
+            </div>
+
+            <div class="mini-card"><i class="fa-solid fa-globe"></i>
+              <h4>6+</h4>
+              <p>Destination Countries</p>
+            </div>
+
+            <div class="mini-card"><i class="fa-solid fa-building"></i>
+              <h4>3</h4>
+              <p>International Offices</p>
+            </div>
+
+            <div class="mini-card"><i class="fa-solid fa-star"></i>
+              <h4>4.9/5</h4>
+              <p>Client Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Success Stories</span>
+        <h2>What Our Clients Say</h2>
+        <p>Real experiences from individuals and families who achieved their global goals with our support</p>
+      </div>
+
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p>"I successfully received my Express Entry PR in just 8 months. The team provided clear guidance and
+              handled everything professionally from start to finish."</p>
+            <div class="test-author">
+              <div class="test-avatar" style="background-image: url(img/m1.jpg);
+              background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;"></div>
+              <div><strong>Samantha Kularatne</strong><span>Permanent Resident – Ontario, Canada</span></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p>"I was unsure about moving to the UK as a nurse, but the process was made smooth and stress-free. I am
+              now happily working with the NHS."</p>
+            <div class="test-author">
+              <div class="test-avatar" style="background-image: url(img/m2.jpg);
+              background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;"></div>
+              <div><strong>Nadeesha Perera</strong><span>Registered Nurse – London, UK</span></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p>"I received a 70% scholarship for my MSc in Data Science in Australia. Their guidance throughout the
+              scholarship process was extremely helpful."</p>
+            <div class="test-author">
+              <div class="test-avatar" style="background-image: url(img/m3.jpg);
+              background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;"></div>
+              <div><strong>Ravindu Jayasuriya</strong><span>MSc Student – Melbourne, Australia</span></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p>"My visa was initially refused, but their legal team managed my appeal successfully. I truly appreciate
+              their expert legal support."</p>
+            <div class="test-author">
+              <div class="test-avatar" style="background-image: url(img/m4.jpg);
+              background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;"></div>
+              <div><strong>Dilshan Wijesinghe</strong><span>Work Visa – Toronto, Canada</span></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p>"We migrated as a family to New Zealand through their sponsorship program. The entire process was handled
+              with professionalism and care."</p>
+            <div class="test-author">
+               <div class="test-avatar" style="background-image: url(img/f1.jpg);
+              background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;"></div>
+              <div><strong>Amali Fernando</strong><span>Family PR – Auckland, New Zealand</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button onclick="slideTestimonial(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button onclick="slideTestimonial(1)"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <h3>Stay Updated on New Visa Programs</h3>
+          <p>Subscribe to our newsletter for the latest immigration news, scholarships, and exclusive offers.</p>
+        </div>
+        <div class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" />
+          <button onclick="subscribeNewsletter()">Subscribe <i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+        <div id="newsletterMsg" class="newsletter-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- External Resources -->
+  <section class="resources">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Official Resources</span>
+        <h2>Trusted External Links</h2>
+      </div>
+      <div class="resources-grid">
+        <a href="https://www.immigration.gov.lk" target="_blank" class="resource-card">
+          <i class="fa-solid fa-building-columns"></i>
+          <span>Dept. of Immigration & Emigration Sri Lanka</span>
+          <i class="fa-solid fa-external-link-alt"></i>
+        </a>
+        <a href="https://www.mfa.gov.lk" target="_blank" class="resource-card">
+          <i class="fa-solid fa-landmark"></i>
+          <span>Ministry of Foreign Affairs Sri Lanka</span>
+          <i class="fa-solid fa-external-link-alt"></i>
+        </a>
+        <a href="https://www.sltda.gov.lk" target="_blank" class="resource-card">
+          <i class="fa-solid fa-umbrella-beach"></i>
+          <span>Sri Lanka Tourism Development Authority</span>
+          <i class="fa-solid fa-external-link-alt"></i>
+        </a>
+        <a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" class="resource-card">
+          <i class="fa-solid fa-passport"></i>
+          <span>Immigration, Refugees & Citizenship Canada</span>
+          <i class="fa-solid fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Office Locations with Map -->
+  <section class="locations" id="locations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Offices</span>
+        <h2>Find Us</h2>
+      </div>
+      <div class="locations-grid">
+        <div class="location-card active-loc" onclick="showMap('colombo')">
+          <i class="fa-solid fa-location-dot"></i>
+          <h4>Head Office – Kollupitiya</h4>
+          <p>123 Galle Road, Kollupitiya, Colombo 03, Sri Lanka</p>
+          <span>+94 11 234 5678</span>
+        </div>
+        <div class="location-card" onclick="showMap('galle')">
+          <i class="fa-solid fa-location-dot"></i>
+          <h4>Branch Office – Galle</h4>
+          <p>45 Wakwella Road, Galle, Sri Lanka</p>
+          <span>+94 91 234 5678</span>
+        </div>
+        <div class="location-card" onclick="showMap('canada')">
+          <i class="fa-solid fa-location-dot"></i>
+          <h4>Canada Office – Atlantic Provinces</h4>
+          <p>789 Water Street, Halifax, NS, Canada</p>
+          <span>+1 902 234 5678</span>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe id="mapFrame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8!2d79.8523!3d6.9147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2593cf65a1e9d%3A0xc1f4a3a0a8e8b1e!2sKollupitiya%2C%20Colombo%2003!5e0!3m2!1sen!2slk!4v1"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text">
+              <span class="logo-main">Apex-Trust-Ardent</span>
+              <span class="logo-sub">Immigration Inc.</span>
+            </div>
+          </div>
+          <p>Leading Canadian-based immigration consultancy with a strong global presence, helping you achieve your
+            dream abroad.</p>
+          <div class="social-links">
+            <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="canada.html">Canada Immigration</a></li>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="legal.html">Legal Services</a></li>
+            <li><a href="consultation.html">Book Consultation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="canada.html#express-entry">Express Entry</a></li>
+            <li><a href="canada.html#student">Student Visas</a></li>
+            <li><a href="canada.html#family">Family Sponsorship</a></li>
+            <li><a href="legal.html">Immigration Appeals</a></li>
+            <li><a href="legal.html">Refugee Law</a></li>
+            <li><a href="career.html">Career Opportunities</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i> +94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i> info@apextrust-ardent.com</li>
+            <li><i class="fa-solid fa-location-dot"></i> Kollupitiya, Colombo 03</li>
+            <li><i class="fa-solid fa-clock"></i> Mon–Fri: 8:30AM – 5:30PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()" title="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- Chatbot -->
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()">
+    <i class="fa-solid fa-comments"></i>
+    <span class="chat-badge">1</span>
+  </div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div>
+        <strong>Ardent AI Assistant</strong>
+        <span class="chat-status">Online</span>
+      </div>
+      <button onclick="toggleChatbot()"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👋 Hi! I'm Ardent, your immigration assistant. How can I help you today?</div>
+      </div>
+      <div class="chat-quick-replies">
+        <button onclick="quickReply('Canada PR')">🇨🇦 Canada PR</button>
+        <button onclick="quickReply('Student Visa')">🎓 Student Visa</button>
+        <button onclick="quickReply('Book Consultation')">📅 Book Consultation</button>
+        <button onclick="quickReply('Visa Refused')">⚠️ Visa Refused</button>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="chatEnter(event)" />
+      <button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

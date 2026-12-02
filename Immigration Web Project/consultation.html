@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Consultation – Apex-Trust-Ardent Immigration Inc.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+  <style>
+    .consult-section {
+      padding: 70px 0;
+    }
+
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .consult-info h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin-bottom: 14px;
+    }
+
+    .consult-info>p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.8;
+    }
+
+    .consult-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .consult-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .consult-step h5 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .consult-step p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .free-badge {
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .free-badge i {
+      font-size: 1.8rem;
+      color: var(--success);
+    }
+
+    .free-badge h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 2px;
+    }
+
+    .free-badge p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .service-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stype {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .stype:hover,
+    .stype.selected {
+      border-color: var(--primary);
+      background: rgba(26, 58, 107, 0.05);
+    }
+
+    .stype i {
+      color: var(--primary);
+      margin-right: 8px;
+    }
+
+    [data-theme="dark"] .stype i {
+      color: var(--primary-light);
+    }
+
+    .stype span {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-section-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      margin-top: 20px;
+    }
+
+    [data-theme="dark"] .form-section-title {
+      color: var(--primary-light);
+    }
+
+    .time-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .time-slot {
+      padding: 6px 14px;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--bg);
+      color: var(--text);
+      transition: all var(--transition);
+    }
+
+    .time-slot:hover,
+    .time-slot.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+
+    .consult-guarantee {
+      background: var(--bg2);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 24px;
+    }
+
+    .consult-guarantee h5 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .consult-guarantee h5 i {
+      color: var(--secondary);
+    }
+
+    .guarantee-points {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .guarantee-points li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .guarantee-points li i {
+      color: var(--success);
+      font-size: 0.8rem;
+    }
+
+    /* Testimonial strip */
+    .consult-testimonials {
+      background: var(--bg2);
+      padding: 60px 0;
+    }
+
+    .mini-testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .mini-test {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .mini-test-stars {
+      color: var(--secondary);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .mini-test p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .mini-test-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-test-author .av {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-test-author strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .mini-test-author span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .consult-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .service-types {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="plane">
+        <i class="fa-solid fa-plane"></i>
+      </div>
+      <div class="runway"></div>
+      <p>Preparing Your Journey...</p>
+    </div>
+  </div>
+
+ <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html">Canada</a></li>
+        <li><a href="other-countries.html">Other Countries</a></li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta active">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <style>
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      padding: 80px 20px;
+    }
+
+    /* Blurred background image */
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("img/9 Reports of The Representative Office in Vietnam.jpg") center/cover no-repeat;
+      filter: blur(3px);
+      transform: scale(1.1);
+      z-index: 0;
+    }
+
+    /* Dark overlay (optional but improves text visibility) */
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    /* Content stays above background */
+    .page-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>
+        <i class="fa-solid fa-calendar-check" style="margin-right:12px"></i>
+        Book a Free Consultation
+      </h1>
+      <p>Speak with a certified immigration expert — no obligation, completely free initial consultation</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Book Consultation</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="consult-section">
+    <div class="container">
+      <div class="consult-grid">
+        <!-- Left Info -->
+        <div class="consult-info fade-in">
+          <div class="free-badge">
+            <i class="fa-solid fa-gift"></i>
+            <div>
+              <h4>100% FREE Initial Consultation</h4>
+              <p>No hidden charges. No obligation. Just expert advice to help you get started.</p>
+            </div>
+          </div>
+          <h2>How Our Consultation Process Works</h2>
+          <p>Book your free initial consultation with one of our certified immigration experts. We'll assess your
+            profile, discuss available options, and guide you on the best pathway for your situation.</p>
+          <div class="consult-steps">
+            <div class="consult-step">
+              <div class="step-num">1</div>
+              <div>
+                <h5>Fill the Booking Form</h5>
+                <p>Tell us about yourself and what you're looking to achieve — migration, study, work, or legal help.
+                </p>
+              </div>
+            </div>
+            <div class="consult-step">
+              <div class="step-num">2</div>
+              <div>
+                <h5>Choose Your Time Slot</h5>
+                <p>Pick a date and time that works for you. We offer in-person, phone, and video consultations.</p>
+              </div>
+            </div>
+            <div class="consult-step">
+              <div class="step-num">3</div>
+              <div>
+                <h5>Meet Your Expert</h5>
+                <p>A certified consultant reviews your case and provides an honest, detailed assessment of your options.
+                </p>
+              </div>
+            </div>
+            <div class="consult-step">
+              <div class="step-num">4</div>
+              <div>
+                <h5>Get Your Action Plan</h5>
+                <p>You receive a personalized immigration roadmap and next steps — all in writing.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="consult-guarantee">
+            <h5><i class="fa-solid fa-star"></i> Our Consultation Guarantee</h5>
+            <ul class="guarantee-points">
+              <li><i class="fa-solid fa-check-circle"></i> Confidential & secure — your data is never shared</li>
+              <li><i class="fa-solid fa-check-circle"></i> RCIC-certified consultant assigned to your case</li>
+              <li><i class="fa-solid fa-check-circle"></i> Honest assessment — no misleading promises</li>
+              <li><i class="fa-solid fa-check-circle"></i> Available in Sinhala, Tamil & English</li>
+              <li><i class="fa-solid fa-check-circle"></i> In-person, phone, or video meeting options</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="form-card fade-in">
+          <h3 style="font-family:var(--font-heading);font-size:1.4rem;margin-bottom:20px"><i
+              class="fa-solid fa-pen-to-square" style="color:var(--primary);margin-right:8px"></i>Consultation Booking
+            Form</h3>
+
+          <p class="form-section-title">Select Service Type</p>
+          <div class="service-types" id="serviceTypes">
+            <div class="stype" onclick="selectType(this)"><i class="fa-solid fa-passport"></i><span>Canada
+                Immigration</span></div>
+            <div class="stype" onclick="selectType(this)"><i class="fa-solid fa-globe"></i><span>Other Countries</span>
+            </div>
+            <div class="stype" onclick="selectType(this)"><i class="fa-solid fa-graduation-cap"></i><span>Student Visa /
+                Scholarship</span></div>
+            <div class="stype" onclick="selectType(this)"><i class="fa-solid fa-scale-balanced"></i><span>Legal
+                Services</span></div>
+            <div class="stype" onclick="selectType(this)"><i class="fa-solid fa-stethoscope"></i><span>Healthcare
+                Worker</span></div>
+            <div class="stype" onclick="selectType(this)"><i class="fa-solid fa-house-chimney-user"></i><span>Family
+                Sponsorship</span></div>
+          </div>
+
+          <form id="consultForm">
+            <p class="form-section-title">Personal Information</p>
+            <div class="form-row">
+              <div class="form-group"><label>First Name *</label><input type="text" required placeholder="First name" />
+              </div>
+              <div class="form-group"><label>Last Name *</label><input type="text" required placeholder="Last name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Email Address *</label><input type="email" required
+                  placeholder="your@email.com" /></div>
+              <div class="form-group"><label>Phone Number *</label><input type="tel" required
+                  placeholder="+94 77 XXX XXXX" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Nationality *</label><input type="text" required
+                  placeholder="e.g. Sri Lankan" /></div>
+              <div class="form-group"><label>Age Group *</label>
+                <select required>
+                  <option value="">Select</option>
+                  <option>18–25</option>
+                  <option>26–35</option>
+                  <option>36–45</option>
+                  <option>46+</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="form-section-title">Appointment Preferences</p>
+            <div class="form-row">
+              <div class="form-group"><label>Preferred Date *</label><input type="date" required /></div>
+              <div class="form-group"><label>Meeting Mode *</label>
+                <select required>
+                  <option value="">Select mode</option>
+                  <option>In-Person (Colombo)</option>
+                  <option>In-Person (Galle)</option>
+                  <option>Video Call (Zoom / Meet)</option>
+                  <option>Phone Call</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Preferred Time Slot</label>
+              <div class="time-slots">
+                <div class="time-slot" onclick="selectSlot(this)">8:30 AM</div>
+                <div class="time-slot" onclick="selectSlot(this)">9:30 AM</div>
+                <div class="time-slot" onclick="selectSlot(this)">10:30 AM</div>
+                <div class="time-slot" onclick="selectSlot(this)">11:30 AM</div>
+                <div class="time-slot" onclick="selectSlot(this)">1:30 PM</div>
+                <div class="time-slot" onclick="selectSlot(this)">2:30 PM</div>
+                <div class="time-slot" onclick="selectSlot(this)">3:30 PM</div>
+                <div class="time-slot" onclick="selectSlot(this)">4:30 PM</div>
+              </div>
+            </div>
+
+            <p class="form-section-title">Your Background</p>
+            <div class="form-group"><label>Highest Education Level</label>
+              <select>
+                <option value="">Select</option>
+                <option>A/L (Advanced Level)</option>
+                <option>Diploma / Certificate</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>PhD / Doctorate</option>
+                <option>Professional Qualification</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Current Occupation</label><input type="text"
+                placeholder="e.g. Software Engineer, Nurse, Teacher" /></div>
+            <div class="form-group"><label>Years of Work Experience</label>
+              <select>
+                <option value="">Select</option>
+                <option>Less than 1 year</option>
+                <option>1–3 years</option>
+                <option>3–5 years</option>
+                <option>5–10 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Describe Your Immigration Goals *</label><textarea required
+                placeholder="Tell us what you're hoping to achieve — migration, study, work permit, family reunion, etc. Any previous visa applications or refusals?"
+                style="min-height:110px"></textarea></div>
+
+            <div class="form-group"><label>Upload CV / Supporting Documents (Optional)</label>
+              <div class="file-upload"><input type="file" multiple accept=".pdf,.doc,.docx,.jpg,.png" />
+                <div class="file-upload-label"><i class="fa-solid fa-upload"></i> Upload CV, certificates, or any
+                  relevant documents (PDF, DOC, JPG)</div>
+              </div>
+            </div>
+          </form>
+
+          <button class="submit-btn" onclick="submitForm('consultForm','consultSuccess')" style="margin-top:8px">
+            <i class="fa-solid fa-calendar-check"></i> Confirm My Booking
+          </button>
+          <div class="form-success" id="consultSuccess">
+            ✓ Booking confirmed! You'll receive a confirmation email shortly. Our consultant will contact you to
+            finalize the appointment time.
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:12px"><i
+              class="fa-solid fa-lock"></i> Your information is 100% secure and confidential.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="consult-testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What Clients Say</span>
+        <h2>After Their Consultation</h2>
+      </div>
+      <div class="mini-testimonials">
+        <div class="mini-test fade-in">
+          <div class="mini-test-stars">★★★★★</div>
+          <p>"I booked a free consultation not knowing what to expect. Within 30 minutes I had a clear plan for my
+            Canada Express Entry. Absolutely amazing!"</p>
+          <div class="mini-test-author">
+            <div class="av">TK</div>
+            <div><strong>Tharaka Karunaratne</strong><span>Now in Ontario, Canada</span></div>
+          </div>
+        </div>
+        <div class="mini-test fade-in">
+          <div class="mini-test-stars">★★★★★</div>
+          <p>"The video consultation was very convenient. The consultant knew exactly what scholarship I was eligible
+            for. Got 60% funding for my MSc!"</p>
+          <div class="mini-test-author">
+            <div class="av" style="background:linear-gradient(135deg,#7c3aed,#c8922a)">MS</div>
+            <div><strong>Malshani Senanayake</strong><span>MSc Student, Melbourne</span></div>
+          </div>
+        </div>
+        <div class="mini-test fade-in">
+          <div class="mini-test-stars">★★★★★</div>
+          <p>"As a nurse, I was afraid of the long process. The healthcare specialist made it sound very doable. Now I'm
+            in the UK and it's been incredible!"</p>
+          <div class="mini-test-author">
+            <div class="av" style="background:linear-gradient(135deg,#e91e8c,#1a3a6b)">NR</div>
+            <div><strong>Nadeeka Rathnayake</strong><span>NHS Nurse, Birmingham</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Book your free consultation today and take the first step toward your immigration dream.</p>
+          <div class="social-links"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i
+                class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a
+              href="#"><i class="fa-brands fa-whatsapp"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="canada.html">Canada Immigration</a></li>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="legal.html">Legal Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i>info@apextrust-ardent.com</li>
+            <li><i class="fa-solid fa-clock"></i>Mon–Fri: 8:30AM–5:30PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">📅 Need help filling the form? Just ask me what service is right for you!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    function selectType(el) {
+      document.querySelectorAll('.stype').forEach(s => s.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function selectSlot(el) {
+      document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+
+</html>

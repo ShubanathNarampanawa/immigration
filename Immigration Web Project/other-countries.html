@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Other Countries – Apex-Trust-Ardent</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+</head>
+
+<body>
+ <div id="loader" class="loader">
+    <div class="loader-content">
+        <div class="plane">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+        <div class="runway"></div>
+        <p>Preparing Your Journey...</p>
+    </div>
+</div>
+ <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html">Canada</a></li>
+        <li><a href="other-countries.html" class="active">Other Countries</a></li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative; overflow:hidden;">
+
+    <!-- Blurred Background Layer -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background-image:url('img/Europa.jpg');
+    background-size:cover;
+    background-position:center;
+    filter:blur(3.5px);
+    transform:scale(1.1);
+  "></div>
+
+    <!-- Dark overlay (optional but makes text readable) -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.25);
+  "></div>
+
+    <!-- Content -->
+    <div class="container" style="position:relative;">
+      <h1>🌏 Other Countries</h1>
+      <p>Australia, UK, New Zealand, USA, Europe – we cover all major immigration destinations</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <span>Other Countries</span>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="service-detail">
+    <div class="container">
+
+      <!-- Australia -->
+      <div id="australia" style="margin-bottom:60px">
+        <div class="service-hero-card fade-in">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+            <img src="https://flagcdn.com/au.svg" style="height:40px;border-radius:4px" />
+            <h2 style="font-family:var(--font-heading);font-size:1.7rem">Australia</h2>
+          </div>
+          <p style="color:var(--text-muted);line-height:1.8">Australia is a top destination for skilled migrants,
+            students, and families. With a robust points-based immigration system and strong demand for skilled workers
+            across sectors, Australia offers excellent pathways to permanent residency and citizenship.</p>
+        </div>
+        <div class="sub-services fade-in">
+          <div class="sub-service-card"><i class="fa-solid fa-star"></i>
+            <h4>Skilled Independent (Visa 189)</h4>
+            <p>Points-based visa for skilled workers not sponsored by employer or state. Permanent residency for you and
+              your family.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-map-pin"></i>
+            <h4>State Sponsored (Visa 190)</h4>
+            <p>Nominated by an Australian state or territory. Requires commitment to live in that state for 2 years. 5
+              extra points added to score.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-graduation-cap"></i>
+            <h4>Student Visa (Subclass 500)</h4>
+            <p>Study at Australian universities and vocational institutions. Part-time work allowed (48 hrs/fortnight).
+              Pathway to PR after graduation.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-heart"></i>
+            <h4>Partner Visa</h4>
+            <p>For spouses and de facto partners of Australian citizens or PRs. Temporary visa leading to permanent
+              residency.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- UK -->
+      <div id="uk" style="margin-bottom:60px">
+        <div class="service-hero-card fade-in">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+            <img src="https://flagcdn.com/gb.svg" style="height:40px;border-radius:4px" />
+            <h2 style="font-family:var(--font-heading);font-size:1.7rem">United Kingdom</h2>
+          </div>
+          <p style="color:var(--text-muted);line-height:1.8">The UK offers a highly structured and accessible
+            immigration system. Particularly popular among Sri Lankan nurses, IT professionals, and students, the UK
+            provides competitive salaries, excellent healthcare, and clear residency pathways.</p>
+        </div>
+        <div class="sub-services fade-in">
+          <div class="sub-service-card"><i class="fa-solid fa-briefcase"></i>
+            <h4>Skilled Worker Visa</h4>
+            <p>For workers with a job offer from a UK employer. Covers a wide range of skilled occupations including
+              healthcare, IT, engineering.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-stethoscope"></i>
+            <h4>Health & Care Worker Visa</h4>
+            <p>Fast-track visa for nurses, doctors, and healthcare professionals. Reduced application fees and priority
+              processing.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-graduation-cap"></i>
+            <h4>Student Visa (Student Route)</h4>
+            <p>Study at UK universities. Work up to 20 hrs/week during studies. Graduate Route allows 2–3 years
+              post-study work.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-home"></i>
+            <h4>Indefinite Leave to Remain (ILR)</h4>
+            <p>After 5 years on eligible visas, apply for settlement. Leads to British citizenship after 12 months of
+              ILR.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- New Zealand -->
+      <div id="newzealand" style="margin-bottom:60px">
+        <div class="service-hero-card fade-in">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+            <img src="https://flagcdn.com/nz.svg" style="height:40px;border-radius:4px" />
+            <h2 style="font-family:var(--font-heading);font-size:1.7rem">New Zealand</h2>
+          </div>
+          <p style="color:var(--text-muted);line-height:1.8">New Zealand is known for its stunning landscapes, peaceful
+            lifestyle, and welcoming immigration policies. With a thriving economy and strong demand in healthcare, IT,
+            and construction, NZ is an excellent choice for migrants and families.</p>
+        </div>
+        <div class="sub-services fade-in">
+          <div class="sub-service-card"><i class="fa-solid fa-leaf"></i>
+            <h4>Skilled Migrant Category</h4>
+            <p>Points-based system for skilled workers. High scoring occupations in healthcare, IT, engineering, and
+              trades are prioritized.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-arrow-right-to-bracket"></i>
+            <h4>Work to Residence</h4>
+            <p>Accredited Employer Work Visa (AEWV) allowing you to work and transition to residence after meeting
+              requirements.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-graduation-cap"></i>
+            <h4>Student Visa</h4>
+            <p>Study at New Zealand institutions. Part-time work allowed during studies. Post-study work visa available.
+            </p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-users"></i>
+            <h4>Family Category</h4>
+            <p>Join family members already living in New Zealand. Partner, dependent child, and parent categories
+              available.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- USA -->
+      <div id="usa" style="margin-bottom:60px">
+        <div class="service-hero-card fade-in">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+            <img src="https://flagcdn.com/us.svg" style="height:40px;border-radius:4px" />
+            <h2 style="font-family:var(--font-heading);font-size:1.7rem">United States</h2>
+          </div>
+          <p style="color:var(--text-muted);line-height:1.8">The USA remains one of the world's most sought-after
+            immigration destinations. With opportunities in technology, healthcare, academia, and business, we help you
+            navigate the complex US immigration system with expert guidance.</p>
+        </div>
+        <div class="sub-services fade-in">
+          <div class="sub-service-card"><i class="fa-solid fa-laptop-code"></i>
+            <h4>H-1B Specialty Worker</h4>
+            <p>For professionals in specialty occupations requiring at least a bachelor's degree. Employer-sponsored
+              3-year work visa.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-graduation-cap"></i>
+            <h4>F-1 Student Visa</h4>
+            <p>Study at US universities and colleges. OPT allows work for 12 months (3 years for STEM) after graduation.
+            </p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-id-card"></i>
+            <h4>Green Card (EB Visas)</h4>
+            <p>Employment-based immigrant visas for skilled workers, professionals, and priority workers seeking
+              permanent residency.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-exchange-alt"></i>
+            <h4>J-1 Exchange Visitor</h4>
+            <p>For students, scholars, and professionals participating in exchange programs sponsored by organizations
+              or universities.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Europe -->
+      <div id="europe" style="margin-bottom:40px">
+        <div class="service-hero-card fade-in">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+            <i class="fa-solid fa-euro-sign" style="font-size:2rem;color:var(--primary)"></i>
+            <h2 style="font-family:var(--font-heading);font-size:1.7rem">Europe</h2>
+          </div>
+          <p style="color:var(--text-muted);line-height:1.8">European countries offer rich culture, excellent work-life
+            balance, and high living standards. Germany, Portugal, and other EU nations actively recruit skilled workers
+            and students from Sri Lanka. Some countries even offer FREE visa programs!</p>
+        </div>
+        <div class="sub-services fade-in">
+          <div class="sub-service-card"><i class="fa-solid fa-globe-europe"></i>
+            <h4>Germany – Skilled Immigration</h4>
+            <p>The German Skilled Immigration Act allows non-EU professionals to work in Germany. Job Seeker Visa
+              available for 6 months job hunting.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-sun"></i>
+            <h4>Portugal – D7 Passive Income Visa</h4>
+            <p>For retirees and remote workers. EU Residency leads to NHR tax benefits and Schengen access. One of the
+              most affordable EU visas.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-graduation-cap"></i>
+            <h4>Europe Student Visas</h4>
+            <p>Study in Germany (often free tuition!), France, Netherlands, Italy and more. Erasmus+ scholarship
+              opportunities available.</p>
+          </div>
+          <div class="sub-service-card"><i class="fa-solid fa-briefcase"></i>
+            <h4>EU Blue Card</h4>
+            <p>Work permit for highly qualified professionals in EU. Covers most EU countries with attractive salary
+              thresholds and benefits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inquiry -->
+      <div class="inquiry-section" style="padding:40px 0">
+        <div class="inquiry-grid fade-in">
+          <div class="inquiry-info">
+            <h3>Inquire About Your Destination</h3>
+            <p style="color:var(--text-muted)">Tell us which country interests you and we'll provide a detailed
+              assessment and pathway recommendation.</p>
+            <div class="contact-items">
+              <div class="contact-item"><i class="fa-solid fa-phone"></i>
+                <div><strong>Call Us</strong><span>+94 11 234 5678</span></div>
+              </div>
+              <div class="contact-item"><i class="fa-solid fa-envelope"></i>
+                <div><strong>Email</strong><span>info@apextrust-ardent.com</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-card">
+            <form id="countryForm">
+              <div class="form-group"><label>Full Name *</label><input type="text" required
+                  placeholder="Your full name" /></div>
+              <div class="form-group"><label>Email *</label><input type="email" required placeholder="your@email.com" />
+              </div>
+              <div class="form-group"><label>Destination Country *</label>
+                <select required>
+                  <option value="">Select country</option>
+                  <option>Australia</option>
+                  <option>United Kingdom</option>
+                  <option>New Zealand</option>
+                  <option>United States</option>
+                  <option>Germany</option>
+                  <option>Portugal</option>
+                  <option>Other Europe</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Purpose</label>
+                <select>
+                  <option>Work</option>
+                  <option>Study</option>
+                  <option>Family Reunion</option>
+                  <option>Investment</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Message</label><textarea
+                  placeholder="Any additional details..."></textarea></div>
+              <div class="form-group"><label>Upload CV</label>
+                <div class="file-upload"><input type="file" multiple accept=".pdf,.doc,.docx" />
+                  <div class="file-upload-label"><i class="fa-solid fa-upload"></i> Upload CV / Documents</div>
+                </div>
+              </div>
+            </form>
+            <button class="submit-btn" onclick="submitForm('countryForm','countrySuccess')">Submit Inquiry <i
+                class="fa-solid fa-paper-plane"></i></button>
+            <div class="form-success" id="countrySuccess">✓ Inquiry submitted! We'll respond within 24 hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">FAQ</span>
+        <h2>Other Countries FAQs</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-question">Which countries offer the fastest visa processing? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">UK Health & Care Worker visa and some Australian employer-sponsored visas can
+              be processed in as little as 2–4 weeks. Germany's Job Seeker Visa takes about 4–8 weeks. Processing time
+              depends on individual circumstances and documentation readiness.</div>
+          </div>
+        </div>
+        <div class="faq-item"><button class="faq-question">Can I study for free in Europe? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! Germany offers many public universities with no tuition fees (or very low
+              semester fees). Countries like Norway and Finland also offer affordable or free university education. We
+              can help identify the best scholarship and study abroad programs for your profile.</div>
+          </div>
+        </div>
+        <div class="faq-item"><button class="faq-question">What is the age limit for Australian Skilled Migration? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">For the Skilled Independent (189) and State Sponsored (190) visas, applicants
+              must be under 45 years old to receive maximum points. However, some state nominations have their own age
+              criteria. Our consultants will assess the best options based on your age and profile.</div>
+          </div>
+        </div>
+        <div class="faq-item"><button class="faq-question">Do I need an IELTS for UK immigration? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">For most UK visa categories including Skilled Worker and Student visas, an
+              approved English language test is required. IELTS (Academic or UKVI), PTE Academic, and TOEFL are
+              accepted. Some nationalities are exempt. Minimum score requirements vary by visa category.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Your trusted global immigration partner.</p>
+          <div class="social-links"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i
+                class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a
+              href="#"><i class="fa-brands fa-whatsapp"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Countries</h5>
+          <ul>
+            <li><a href="#australia">Australia</a></li>
+            <li><a href="#uk">United Kingdom</a></li>
+            <li><a href="#newzealand">New Zealand</a></li>
+            <li><a href="#usa">United States</a></li>
+            <li><a href="#europe">Europe</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="canada.html">Canada</a></li>
+            <li><a href="legal.html">Legal Services</a></li>
+            <li><a href="consultation.html">Consultation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i>info@apextrust-ardent.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👋 Ask me about Australia, UK, NZ, USA, or Europe visas!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>

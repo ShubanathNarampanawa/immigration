@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – Apex-Trust-Ardent Immigration</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+</head>
+
+<body>
+<div id="loader" class="loader">
+    <div class="loader-content">
+        <div class="plane">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+        <div class="runway"></div>
+        <p>Preparing Your Journey...</p>
+    </div>
+</div>
+ <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html">Canada</a></li>
+        <li><a href="other-countries.html">Other Countries</a></li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+<style>
+.page-hero{
+  position: relative;
+  overflow: hidden;
+  color: white;
+  padding: 80px 20px;
+}
+
+/* Blurred background image */
+.page-hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("img/What is local SEO_.jpg") center/cover no-repeat;
+  filter: blur(3px);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+/* Dark overlay for readability */
+.page-hero::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+/* Content stays on top */
+.page-hero .container{
+  position: relative;
+  z-index: 2;
+}
+</style>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>
+      <i class="fa-solid fa-envelope" style="color:var(--secondary);margin-right:12px;"></i>
+      Get In Touch
+    </h1>
+    <p>Have questions? We're here to help. Reach out to our expert immigration consultants today.</p>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Contact Us</span>
+    </div>
+  </div>
+</div>
+
+  <section class="contact-section">
+    <div class="container">
+      <!-- Main Contact Form Section -->
+      <div class="location-card">
+        <div class="contact-main fade-in" style="margin-top:60px">
+          <div class="contact-form-wrapper">
+            <div class="form-side">
+              <h2 style=" text-align: center;">Send Us a Message</h2>
+              <p style="color:var(--text-muted);margin-bottom:30px;  text-align: center;">Fill out the form below and
+                our team will get back
+                to you as soon as possible.</p>
+
+              <form id="contactForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Your full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="your@email.com" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" placeholder="+94 77 XXX XXXX" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Subject *</label>
+                    <input type="text" placeholder="How can we help?" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Service/Department *</label>
+                  <select required>
+                    <option value="">Select a service or department</option>
+                    <option>Canada Immigration</option>
+                    <option>Other Countries Immigration</option>
+                    <option>Legal Services</option>
+                    <option>General Inquiry</option>
+                    <option>Career Inquiry</option>
+                    <option>Feedback</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Message *</label>
+                  <textarea placeholder="Tell us more about your inquiry..." rows="5" required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Upload Documents (Optional)</label>
+                  <div class="file-upload">
+                    <input type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+                    <div class="file-upload-label"><i class="fa-solid fa-upload"></i> Click to upload documents</div>
+                  </div>
+                </div>
+
+                <div class="form-checkbox">
+                  <input type="checkbox" id="terms" required />
+                  <label for="terms">I agree to be contacted about my inquiry</label>
+                </div>
+                <br>
+                <button class="submit-btn" type="button" onclick="submitForm('contactForm','contactSuccess')">Send
+                  Message <i class="fa-solid fa-paper-plane"></i></button>
+                <div class="form-success" id="contactSuccess">✓ Message sent successfully! We'll contact you within 24
+                  hours.</div>
+              </form>
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+
+      <!-- Office Locations with Maps -->
+      <div style="margin-top:80px">
+        <div class="section-header">
+          <span class="section-tag">LOCATIONS</span>
+          <h2>Our Office Locations</h2>
+        </div>
+
+        <div class="location-grid fade-in" style="margin-top:40px">
+          <!-- Location 1: Kollupitiya -->
+          <div class="location-card">
+            <div class="location-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.7513697451273!2d79.83759!3d6.926111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2592db8f5eee1%3A0x1234567890ab!2sKollupitiya%2C%20Colombo%2003!5e0!3m2!1sen!2slk!4v1234567890"
+                width="100%" height="300" style="border:none;border-radius:12px" allowfullscreen=""
+                loading="lazy"></iframe>
+            </div>
+            <div class="location-details">
+              <h4><i class="fa-solid fa-location-dot"></i> Kollupitiya Head Office</h4>
+              <p>123 Galle Road, Colombo 03, Sri Lanka 00300</p>
+              <p class="contact-link"><i class="fa-solid fa-phone"></i> +94 11 234 5678</p>
+              <p class="contact-link"><i class="fa-solid fa-envelope"></i> colombo@apextrust-ardent.com</p>
+              <div class="direction-btn"><a href="https://maps.google.com/?q=Kollupitiya+Colombo" target="_blank"><i
+                    class="fa-solid fa-directions"></i> Get Directions</a></div>
+              <p style="margin-top:12px"><strong>Hours:</strong><br />Monday - Friday: 9 AM - 6 PM<br />Saturday: 10
+                AM - 4 PM<br />Sunday: Closed</p>
+
+            </div>
+          </div>
+
+          <br>
+
+          <!-- Location 2: Canada -->
+          <div class="location-card">
+            <div class="location-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2825.0099379896065!2d-63.27132!3d44.6469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4b59a1234567890%3A0xabcdef1234567!2sHalifax%2C%20Nova%20Scotia!5e0!3m2!1sen!2sca!4v1234567890"
+                width="100%" height="300" style="border:none;border-radius:12px" allowfullscreen=""
+                loading="lazy"></iframe>
+            </div>
+            <div class="location-details">
+              <h4><i class="fa-solid fa-location-dot"></i> Atlantic Canada Office</h4>
+              <p>456 Maritime Avenue, Halifax, Nova Scotia B3H 1A7, Canada</p>
+              <p class="contact-link"><i class="fa-solid fa-phone"></i> +1-902-456-7890</p>
+              <p class="contact-link"><i class="fa-solid fa-envelope"></i> halifax@apextrust-ardent.com</p>
+              <div class="direction-btn"><a href="https://maps.google.com/?q=Halifax+Nova+Scotia" target="_blank"><i
+                    class="fa-solid fa-directions"></i> Get Directions</a></div>
+              <p style="margin-top:12px"><strong>Hours:</strong><br />Monday - Friday: 10 AM - 6 PM EST<br />Saturday:
+                By Appointment</p>
+
+            </div>
+          </div>
+
+          <br>
+
+          <!-- Location 3: Galle -->
+          <div class="location-card">
+            <div class="location-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.752099999999!2d80.225!3d6.054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae174c7a1234567%3A0xabcdef1234567890!2sGalle%2C%20Sri%20Lanka!5e0!3m2!1sen!2slk!4v1234567890"
+                width="100%" height="300" style="border:none;border-radius:12px" allowfullscreen=""
+                loading="lazy"></iframe>
+            </div>
+            <div class="location-details">
+              <h4><i class="fa-solid fa-location-dot"></i> Galle Branch Office</h4>
+              <p>789 Old Town Street, Galle 80000, Sri Lanka</p>
+              <p class="contact-link"><i class="fa-solid fa-phone"></i> +94 91 234 5678</p>
+              <p class="contact-link"><i class="fa-solid fa-envelope"></i> galle@apextrust-ardent.com</p>
+              <div class="direction-btn"><a href="https://maps.google.com/?q=Galle+Sri+Lanka" target="_blank"><i
+                    class="fa-solid fa-directions"></i> Get Directions</a></div>
+              <p style="margin-top:12px"><strong>Hours:</strong><br />Monday - Friday: 9 AM - 5 PM<br />Saturday: 10
+                AM - 3 PM</p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Department Contact Information -->
+  <section style="padding:60px 0;background:var(--bg2)">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">SUPPORT</span>
+        <h2>Contact Our Departments</h2>
+      </div>
+
+      <div class="location-card">
+        <div class="department-grid fade-in" style="margin-top:40px; text-align: center;">
+          <div class="department-card">
+            <div class="dept-icon"><i class="fa-solid fa-passport"></i></div>
+            <h4>Canada Immigration</h4>
+            <p>Email: canada@apextrust-ardent.com</p>
+            <p>Phone: +94 11 234 5678 (Ext. 101)</p>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px">Inquiries about Canadian visa, PR, and
+              immigration pathways</p>
+          </div>
+          <br>
+          <div class="department-card">
+            <div class="dept-icon"><i class="fa-solid fa-globe"></i></div>
+            <h4>Other Countries</h4>
+            <p>Email: international@apextrust-ardent.com</p>
+            <p>Phone: +94 11 234 5678 (Ext. 102)</p>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px">Study visas, visit visas, and other
+              country immigration</p>
+          </div>
+          <br>
+          <div class="department-card">
+            <div class="dept-icon"><i class="fa-solid fa-gavel"></i></div>
+            <h4>Legal Services</h4>
+            <p>Email: legal@apextrust-ardent.com</p>
+            <p>Phone: +94 11 234 5678 (Ext. 103)</p>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px">Immigration appeals, visa refusals, and
+              legal representation</p>
+          </div>
+          <br>
+          <div class="department-card">
+            <div class="dept-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <h4>Careers & Partnerships</h4>
+            <p>Email: careers@apextrust-ardent.com</p>
+            <p>Phone: +94 11 234 5678 (Ext. 104)</p>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px">Job opportunities and business
+              partnership
+              inquiries</p>
+          </div>
+          <br>
+          <div class="department-card">
+            <div class="dept-icon"><i class="fa-solid fa-headset"></i></div>
+            <h4>Customer Support</h4>
+            <p>Email: support@apextrust-ardent.com</p>
+            <p>Phone: +94 11 234 5678 (Ext. 105)</p>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px">General inquiries and customer service
+            </p>
+          </div>
+          <br>
+          <div class="department-card">
+            <div class="dept-icon"><i class="fa-solid fa-star"></i></div>
+            <h4>Feedback & Suggestions</h4>
+            <p>Email: feedback@apextrust-ardent.com</p>
+            <p>Phone: +94 11 234 5678 (Ext. 106)</p>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px">We value your feedback and suggestions
+            </p>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Contact FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Contact & Support FAQs</h2>
+      </div>
+      <div class="location-card">
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">What's the best way to contact you? <i class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">You can reach us via phone (+94 11 234 5678), email
+                (info@apextrust-ardent.com), WhatsApp (+94 77 234 5678), or by visiting any of our three offices. For
+                quick responses, WhatsApp is recommended.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">What are your office hours? <i class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Our main offices operate Monday-Friday from 9 AM to 6 PM, with limited
+                Saturday hours (10 AM - 4 PM). We're closed on Sundays and public holidays. However, you can submit
+                inquiries 24/7 through our online form.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">How quickly will I hear back from your team? <i
+                class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Most inquiries are responded to within 24 hours during business days. For
+                urgent matters, please call directly or use WhatsApp for faster communication.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Do you offer free initial consultations? <i
+                class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes, we offer a free initial consultation to assess your eligibility and
+                understand your immigration goals. Contact us to schedule yours today.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">What documents should I prepare before contacting you? <i
+                class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">For immigration inquiries, prepare your passport copy, educational
+                certificates, work experience letters, and language test scores. You can upload these documents through
+                our contact form or bring them to your consultation.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Do you offer consultation over video call? <i
+                class="fa-solid fa-plus"></i></button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes, we provide consultations via Zoom, Skype, Google Meet, and WhatsApp
+                video
+                for clients who cannot visit our offices. Schedule a video consultation through our contact form.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Newsletter Subscription CTA -->
+  <section style="padding:60px 0;background:linear-gradient(135deg, var(--primary), var(--primary-light));">
+    <div class="container">
+      <div style="max-width:600px;margin:0 auto;text-align:center;color:white">
+        <h2 style="color:white;margin-bottom:16px">Stay Updated With Immigration News</h2>
+        <p style="color:rgba(255,255,255,0.9);margin-bottom:30px">Subscribe to our newsletter for latest visa programs,
+          scholarships, and immigration updates delivered to your inbox.</p>
+        <div style="display:flex;gap:12px;max-width:500px;margin:0 auto">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email"
+            style="flex:1;padding:14px 18px;border:none;border-radius:8px;font-family:var(--font-body)" />
+          <button onclick="subscribeNewsletter()"
+            style="background:var(--secondary);color:white;padding:14px 28px;border-radius:8px;font-weight:600;transition:all var(--transition)">Subscribe</button>
+        </div>
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.8);margin-top:12px">We respect your privacy. Unsubscribe at
+          any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Leading immigration consultancy helping you achieve your global dreams.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="canada.html">Canada Immigration</a></li>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="legal.html">Legal Services</a></li>
+            <li><a href="consultation.html">Consultation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i>info@apextrust-ardent.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👋 Need help? Ask me anything about contacting us or our services!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>

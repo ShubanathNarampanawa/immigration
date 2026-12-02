@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Services – Apex-Trust-Ardent</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+</head>
+
+<body>
+ <div id="loader" class="loader">
+    <div class="loader-content">
+        <div class="plane">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+        <div class="runway"></div>
+        <p>Preparing Your Journey...</p>
+    </div>
+</div>
+ <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html">Canada</a></li>
+        <li><a href="other-countries.html">Other Countries</a></li>
+        <li><a href="legal.html" class="active">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative; overflow:hidden; height:60vh; display:flex; align-items:center;">
+
+    <!-- Blurred Background -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background-image:url('img/Don\'t Go to War Against Immigration Without Talking to Us.jpg');
+    background-size:cover;
+    background-position:center;
+    filter:blur(2px);
+    transform:scale(1.1);
+  "></div>
+
+    <!-- Dark overlay -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+  "></div>
+
+    <!-- Content -->
+    <div class="container" style="position:relative; color:#fff;">
+
+      <h1 style="display:flex; align-items:center; justify-content:center; gap:12px;">
+        <i class="fa-solid fa-scale-balanced"></i>
+        Legal Services
+      </h1>
+
+      <p>
+        Expert immigration legal advisory, appeals, and representation for complex cases
+      </p>
+
+      <div class="breadcrumb">
+        <a href="index.html" style="color:#fff; text-decoration:underline;">Home</a> /
+        <span>Legal Services</span>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="service-detail">
+    <div class="container">
+      <div class="service-hero-card fade-in" style="border-left:4px solid var(--primary)">
+        <h2 style="font-family:var(--font-heading);font-size:1.8rem;margin-bottom:14px">Immigration Legal Advisory &
+          Representation</h2>
+        <p style="color:var(--text-muted);line-height:1.8">Our experienced immigration lawyers and legal advisors
+          provide comprehensive legal support across all immigration matters. Whether your visa was refused, you're
+          facing deportation, or you need expert representation at immigration tribunals, our legal team is here to
+          protect your rights and champion your case.</p>
+      </div>
+
+      <div class="sub-services fade-in">
+        <div class="sub-service-card">
+          <i class="fa-solid fa-gavel"></i>
+          <h4>Immigration Appeals</h4>
+          <p>Strong representation at immigration appeals tribunals. We analyze refusal reasons and build compelling
+            legal arguments to overturn decisions.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-ban"></i>
+          <h4>Visa Refusals</h4>
+          <p>Expert analysis of visa refusal letters. We identify errors, gather additional evidence, and reapply or
+            appeal on your behalf with a stronger case.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h4>Refugee & Asylum Law</h4>
+          <p>Sensitive and confidential handling of refugee and asylum applications. We understand the urgency and
+            complexity of these cases.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-id-card"></i>
+          <h4>Citizenship & Residency Services</h4>
+          <p>Complete guidance for permanent residency and citizenship applications. We ensure all eligibility
+            requirements are met before filing.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-file-contract"></i>
+          <h4>Legal Advisory & Representation</h4>
+          <p>Comprehensive immigration legal advice for individuals, families, and businesses. Written legal opinions
+            and representation included.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-person-walking-arrow-right"></i>
+          <h4>Deportation Defense</h4>
+          <p>Urgent legal intervention for deportation orders. We explore all available legal remedies to prevent
+            deportation and protect your right to remain.</p>
+        </div>
+      </div>
+
+      <!-- Legal Inquiry Form -->
+      <div style="padding:40px 0">
+        <div class="inquiry-grid fade-in">
+          <div class="inquiry-info">
+            <h3>Legal Consultation Request</h3>
+            <p style="color:var(--text-muted)">For urgent legal matters, please call us directly. For general inquiries,
+              complete the form and a lawyer will contact you within 24 hours.</p>
+            <div class="contact-items" style="margin-bottom:20px">
+              <div class="contact-item"><i class="fa-solid fa-phone"></i>
+                <div><strong>Urgent Legal Help</strong><span>+94 11 234 5678</span></div>
+              </div>
+              <div class="contact-item"><i class="fa-solid fa-envelope"></i>
+                <div><strong>Legal Team Email</strong><span>legal@apextrust-ardent.com</span></div>
+              </div>
+            </div>
+            <div
+              style="background:rgba(230,57,70,0.08);border:1px solid rgba(230,57,70,0.2);border-radius:var(--radius-sm);padding:16px;">
+              <p style="font-size:0.85rem;color:var(--accent);font-weight:600"><i
+                  class="fa-solid fa-circle-exclamation"></i> Visa Refused?</p>
+              <p style="font-size:0.825rem;color:var(--text-muted);margin-top:4px">You typically have limited time to
+                file an appeal after a refusal. Contact us immediately to discuss your options.</p>
+            </div>
+          </div>
+          <div class="form-card">
+            <form id="legalForm">
+              <div class="form-group"><label>Full Name *</label><input type="text" required
+                  placeholder="Your full name" /></div>
+              <div class="form-group"><label>Email *</label><input type="email" required placeholder="your@email.com" />
+              </div>
+              <div class="form-group"><label>Phone *</label><input type="tel" required placeholder="+94 77 XXX XXXX" />
+              </div>
+              <div class="form-group"><label>Legal Service Required *</label>
+                <select required>
+                  <option value="">Select service</option>
+                  <option>Immigration Appeal</option>
+                  <option>Visa Refusal Review</option>
+                  <option>Refugee / Asylum</option>
+                  <option>Citizenship Application</option>
+                  <option>Deportation Defense</option>
+                  <option>Legal Advisory</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Urgency</label>
+                <select>
+                  <option>Normal (1–2 weeks)</option>
+                  <option>Urgent (2–5 days)</option>
+                  <option>Critical (within 24 hours)</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Case Details *</label><textarea required
+                  placeholder="Please describe your case in detail. Include any refusal dates, reference numbers, or relevant information..."
+                  style="min-height:120px"></textarea></div>
+              <div class="form-group"><label>Upload Documents</label>
+                <div class="file-upload"><input type="file" multiple accept=".pdf,.doc,.docx,.jpg,.png" />
+                  <div class="file-upload-label"><i class="fa-solid fa-upload"></i> Upload refusal letter, CV, or
+                    supporting documents</div>
+                </div>
+              </div>
+            </form>
+            <button class="submit-btn" onclick="submitForm('legalForm','legalSuccess')">Submit Legal Inquiry <i
+                class="fa-solid fa-paper-plane"></i></button>
+            <div class="form-success" id="legalSuccess">✓ Your legal inquiry has been submitted. A lawyer will contact
+              you within 24 hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">FAQ</span>
+        <h2>Legal Services FAQs</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-question">My visa was refused. What should I do immediately? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Contact us immediately! Visa appeal deadlines are typically 14–28 days from
+              the refusal date, depending on the country and visa type. Do not delay – gather your refusal letter and
+              any supporting documents, and call our legal team right away. The earlier we start, the stronger your
+              appeal will be.</div>
+          </div>
+        </div>
+        <div class="faq-item"><button class="faq-question">Can you help with a refugee or asylum claim? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. Our legal team handles refugee and asylum cases with complete
+              confidentiality and sensitivity. We assist with claim preparation, legal representation at hearings, and
+              appeals if the initial claim is refused. These cases require urgent attention, so please contact us as
+              soon as possible.</div>
+          </div>
+        </div>
+        <div class="faq-item"><button class="faq-question">What is the success rate for immigration appeals? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Our immigration appeal success rate is over 75%. Success depends on the reason
+              for refusal, strength of evidence, and the specific immigration rules applicable. We conduct a thorough
+              assessment before advising you on the merits of an appeal. We will only recommend appeal if we believe
+              there is a genuine legal basis.</div>
+          </div>
+        </div>
+        <div class="faq-item"><button class="faq-question">Do you handle business immigration legal matters? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. We provide legal advisory for businesses sponsoring overseas workers,
+              including sponsor license applications, compliance audits, and legal representation for sponsor license
+              suspension or revocation cases in the UK, Canada, and Australia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Expert immigration legal services you can trust.</p>
+          <div class="social-links"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i
+                class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        </div>
+        <div class="footer-col">
+          <h5>Legal Services</h5>
+          <ul>
+            <li><a href="#">Immigration Appeals</a></li>
+            <li><a href="#">Visa Refusals</a></li>
+            <li><a href="#">Refugee Law</a></li>
+            <li><a href="#">Citizenship</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="canada.html">Canada</a></li>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="consultation.html">Consultation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i>legal@apextrust-ardent.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">⚖️ Ask me about immigration appeals, visa refusals, or legal services!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>

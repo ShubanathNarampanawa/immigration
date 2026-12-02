@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Apex-Trust-Ardent Immigration Inc.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+  <style>
+    .about-intro {
+      padding: 70px 0;
+    }
+
+    .about-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image-block {
+      position: relative;
+    }
+
+    .about-img-main {
+      width: 100%;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-main i {
+      font-size: 4rem;
+      opacity: 0.6;
+    }
+
+    .about-img-main span {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      opacity: 0.8;
+    }
+
+    .about-badge-float {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--secondary);
+      color: white;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .about-badge-float strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+    }
+
+    .about-badge-float span {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .about-text h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .about-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .about-highlight .hl-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(26, 58, 107, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .about-highlight .hl-icon {
+      background: rgba(74, 127, 212, 0.15);
+      color: var(--primary-light);
+    }
+
+    .about-highlight h5 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .about-highlight p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Mission Vision Values */
+    .mvv {
+      background: var(--bg2);
+      padding: 70px 0;
+    }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .mvv-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+
+    .mvv-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .mvv-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .mvv-card:nth-child(1) .mvv-icon {
+      background: rgba(26, 58, 107, 0.12);
+      color: var(--primary);
+    }
+
+    .mvv-card:nth-child(2) .mvv-icon {
+      background: rgba(200, 146, 42, 0.12);
+      color: var(--secondary);
+    }
+
+    .mvv-card:nth-child(3) .mvv-icon {
+      background: rgba(46, 204, 113, 0.12);
+      color: var(--success);
+    }
+
+    .mvv-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .mvv-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Team Section */
+    .team-section {
+      padding: 70px 0;
+    }
+
+    .team-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .team-social a {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg2);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      transition: all var(--transition);
+    }
+
+    .team-social a:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Success Stories */
+    .success-stories {
+      background: var(--bg2);
+      padding: 70px 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .story-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .story-banner {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .story-banner i {
+      font-size: 3rem;
+      opacity: 0.3;
+      color: white;
+    }
+
+    .story-flag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 24px;
+      border-radius: 3px;
+    }
+
+    .story-body {
+      padding: 22px;
+    }
+
+    .story-body h4 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .story-meta {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .story-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .story-stars {
+      color: var(--secondary);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    /* Certifications */
+    .certifications {
+      padding: 70px 0;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: border-color var(--transition);
+    }
+
+    .cert-card:hover {
+      border-color: var(--primary);
+    }
+
+    .cert-card i {
+      font-size: 2.4rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    [data-theme="dark"] .cert-card i {
+      color: var(--primary-light);
+    }
+
+    .cert-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cert-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .about-intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mvv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-badge-float {
+        position: static;
+        margin-top: 16px;
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+
+<div id="loader" class="loader">
+    <div class="loader-content">
+        <div class="plane">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+        <div class="runway"></div>
+        <p>Preparing Your Journey...</p>
+    </div>
+</div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html">Canada</a></li>
+        <li><a href="other-countries.html">Other Countries</a></li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero" style="position:relative; overflow:hidden; height:60vh; display:flex; align-items:center;">
+
+    <!-- Blurred Background -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background-image:url('img/Boost Collaboration with Expert Team Motivation Tips.jpg');
+    background-size:cover;
+    background-position:center;
+    filter:blur(4px);
+    transform:scale(1.1);
+  "></div>
+
+    <!-- Dark overlay -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+  "></div>
+
+    <!-- Content -->
+    <div class="container" style="position:relative; color:#fff;">
+
+      <h1 style="display:flex; align-items:center; gap:12px;    justify-content: center;">
+        <i class="fa-solid fa-building-columns"></i>
+        About Us
+      </h1>
+
+      <p>
+        Two decades of trust, expertise, and successful immigration stories across the globe
+      </p>
+
+      <div class="breadcrumb">
+        <a href="index.html" style="color:#fff; text-decoration:underline;">Home</a> /
+        <span>About Us</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- About Intro -->
+  <section class="about-intro">
+    <div class="container">
+      <div class="about-intro-grid">
+        <div class="about-image-block fade-in">
+          <div class="about-img-main" style="background-image: url(img/🏗️\ Revolutionizing\ Auto\ Retail\ in\ the\ USA\ with\ a\ Modern\ Steel\ 4S\ Shop!\ 🏗️.jpg); background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;">
+            <i class="fa-solid fa-globe"></i>
+            <span>Apex-Trust-Ardent Immigration Inc.</span>
+            <p style="font-size:0.85rem;opacity:0.6;text-align:center;padding:0 24px">Headquartered in Canada · Serving
+              the World since 2005</p>
+          </div>
+          <div class="about-badge-float">
+            <strong>20+</strong>
+            <span>Years of Excellence</span>
+          </div>
+        </div>
+        <div class="about-text fade-in">
+          <span class="section-tag">Our Story</span>
+          <h2>Leading Canadian-Based Immigration Consultancy</h2>
+          <p>Apex-Trust-Ardent Immigration Inc. is a premier Canadian-based immigration consultancy firm with a powerful
+            global presence. Founded in 2005, we have grown from a small advisory practice into a full-service
+            immigration firm with offices in Colombo, Galle, and Halifax, Canada.</p>
+          <p>We specialize in helping individuals, families, students, and professionals migrate, study, work, and
+            settle in Canada, Australia, New Zealand, the United Kingdom, the United States, and Europe. Our
+            RCIC-certified consultants and experienced legal team ensure every client receives personalized, compliant,
+            and effective immigration support.</p>
+          <p>With a proven track record of over 15,000 successful cases and a 98% visa approval rate, we stand as the
+            most trusted name in immigration consultancy across Sri Lanka and beyond.</p>
+          <div class="about-highlights">
+            <div class="about-highlight">
+              <div class="hl-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <h5>RCIC Certified</h5>
+                <p>Registered Consultants in Immigration – Canada's highest certification</p>
+              </div>
+            </div>
+            <div class="about-highlight">
+              <div class="hl-icon"><i class="fa-solid fa-building"></i></div>
+              <div>
+                <h5>3 Global Offices</h5>
+                <p>Colombo, Galle & Halifax – Always close to our clients</p>
+              </div>
+            </div>
+            <div class="about-highlight">
+              <div class="hl-icon"><i class="fa-solid fa-users"></i></div>
+              <div>
+                <h5>15,000+ Success Stories</h5>
+                <p>Families, professionals, students – all served with care</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Vision Values -->
+  <section class="mvv">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Foundation</span>
+        <h2>Mission, Vision & Values</h2>
+      </div>
+      <div class="mvv-grid">
+        <div class="mvv-card fade-in">
+          <div class="mvv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To provide exceptional, transparent, and results-driven immigration consulting services that empower
+            individuals and families to achieve their dreams of living, studying, and working abroad — with integrity
+            and professionalism at every step.</p>
+        </div>
+        <div class="mvv-card fade-in">
+          <div class="mvv-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>To be the most trusted and globally recognized immigration consultancy in South Asia, known for our
+            commitment to excellence, client-first approach, and relentless pursuit of successful outcomes for every
+            client we serve.</p>
+        </div>
+        <div class="mvv-card fade-in">
+          <div class="mvv-icon"><i class="fa-solid fa-heart"></i></div>
+          <h3>Our Values</h3>
+          <p>Transparency, integrity, and compassion guide everything we do. We believe every immigration journey is
+            unique and deserves personalized attention, honest advice, and the full dedication of our experienced team.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Team -->
+  <section class="team-section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Meet Our Team</span>
+        <h2>The Experts Behind Your Journey</h2>
+        <p>Our experienced team of certified consultants, legal advisors, and immigration specialists</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card fade-in">
+          <div class="team-avatar" style="background-image: url(img/male1.jpg)"></div>
+          <h4>Rajith Kumara</h4>
+          <div class="role">CEO & Head Consultant (RCIC)</div>
+          <p>20+ years in Canadian immigration. RCIC certified. Former immigration officer. Specializes in Express Entry
+            and complex business immigration cases.</p>
+          <div class="team-social">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card fade-in">
+          <div class="team-avatar" style="background-image: url(img/female1.jpg);"></div>
+          <h4>Sashini Perera</h4>
+          <div class="role">Senior Immigration Lawyer</div>
+          <p>LLB (Hons), LLM International Law. Specializes in immigration appeals, visa refusals, and refugee law. 12
+            years of legal practice.</p>
+          <div class="team-social">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card fade-in">
+          <div class="team-avatar" style="background-image: url(img/male2.jpg);"></div>
+          <h4>Dinusha Wickramasinghe</h4>
+          <div class="role">Australia & NZ Specialist</div>
+          <p>MARA registered migration agent. 10 years specializing in Australian skilled migration, student visas, and
+            New Zealand pathways.</p>
+          <div class="team-social">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card fade-in">
+          <div class="team-avatar" style="background-image: url(img/male3.jpg);"></div>
+          <h4>Amara Fernando</h4>
+          <div class="role">UK & Europe Consultant</div>
+          <p>OISC registered adviser. Expert in UK Skilled Worker visa, student routes, and European blue card programs.
+            8 years experience.</p>
+          <div class="team-social">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="certifications" style="background:var(--bg2)">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Accreditations</span>
+        <h2>Professional Certifications & Accreditations</h2>
+        <p>Our credentials demonstrate our commitment to the highest industry standards</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card fade-in">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h4>RCIC – Canada</h4>
+          <p>Regulated Canadian Immigration Consultants – highest immigration certification in Canada</p>
+        </div>
+        <div class="cert-card fade-in">
+          <i class="fa-solid fa-award"></i>
+          <h4>MARA – Australia</h4>
+          <p>Migration Agents Registration Authority – official Australian migration agent certification</p>
+        </div>
+        <div class="cert-card fade-in">
+          <i class="fa-solid fa-certificate"></i>
+          <h4>OISC – UK</h4>
+          <p>Office of the Immigration Services Commissioner – authorized UK immigration adviser</p>
+        </div>
+        <div class="cert-card fade-in">
+          <i class="fa-solid fa-building-columns"></i>
+          <h4>Sri Lanka Bar</h4>
+          <p>Registered legal practitioners with the Bar Association of Sri Lanka</p>
+        </div>
+        <div class="cert-card fade-in">
+          <i class="fa-solid fa-globe"></i>
+          <h4>ICCRC Member</h4>
+          <p>Immigration Consultants of Canada Regulatory Council – active member in good standing</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Stories -->
+  <section class="success-stories" id="success">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Success Stories</span>
+        <h2>Real People. Real Dreams. Real Results.</h2>
+        <p>Stories from clients who achieved their immigration goals with Apex-Trust-Ardent</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-card fade-in">
+          <div class="story-banner" style="background-image: url(img/download\ \(2\).jpg);   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;">
+            <img src="https://flagcdn.com/ca.svg" class="story-flag" alt="Canada" />
+          </div>
+          <div class="story-body">
+            <h4>Samantha Kularatne</h4>
+            <div class="story-meta"><i class="fa-solid fa-location-dot"></i> PR – Ontario, Canada · Express Entry</div>
+            <p>"Apex-Trust-Ardent helped me get my Express Entry PR within 8 months. Their team guided me through every
+              single step professionally and with great care."</p>
+            <div class="story-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="story-card fade-in">
+          <div class="story-banner" style="background-image: url(img/Feuer\ Nursing\ Review_\ Everything\ You\ Need\ for\ NCLEX—Tips\ &\ Updates.jpg);   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;">
+            <img src="https://flagcdn.com/gb.svg" class="story-flag" alt="UK" />
+          </div>
+          <div class="story-body">
+            <h4>Nadeesha Perera</h4>
+            <div class="story-meta"><i class="fa-solid fa-location-dot"></i> NHS Nurse – London, UK</div>
+            <p>"As a nurse, I was worried about migration. The team made it seamless. I'm now working at the NHS and
+              loving life in London!"</p>
+            <div class="story-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="story-card fade-in">
+          <div class="story-banner" style="background-image: url(img/Top\ Courses\ to\ Study\ in\ Australia\ for\ Getting\ Jobs_\ Your\ Pathway\ to\ Employability\ and\ PR.jpg);   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;">
+            <img src="https://flagcdn.com/au.svg" class="story-flag" alt="Australia" />
+          </div>
+          <div class="story-body">
+            <h4>Ravindu Jayasuriya</h4>
+            <div class="story-meta"><i class="fa-solid fa-location-dot"></i> MSc Student – Melbourne, Australia</div>
+            <p>"Got a 70% scholarship for my MSc in Data Science in Australia! Could not have done it without the
+              scholarship guidance from the team."</p>
+            <div class="story-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="story-card fade-in">
+          <div class="story-banner" style="background-image: url(img/Beyond\ the\ Permit_\ A\ Step-by-Step\ Guide\ to\ Tupp\ Signs’\ Installation\ Process.jpg);   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;">
+            <img src="https://flagcdn.com/ca.svg" class="story-flag" alt="Canada" />
+          </div>
+          <div class="story-body">
+            <h4>Dilshan Wijesinghe</h4>
+            <div class="story-meta"><i class="fa-solid fa-location-dot"></i> Work Visa – Toronto, Canada</div>
+            <p>"My visa was refused. The legal team handled the appeal and we won! I'm now legally employed in Canada.
+              Highly recommend their legal services."</p>
+            <div class="story-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="story-card fade-in">
+          <div class="story-banner" style="background-image: url(img/Non-Travelers\ Can\ Now\ Accompany\ Flyers\ to\ the\ Gate\ at\ This\ US\ Airport.jpg);   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;">
+            <img src="https://flagcdn.com/nz.svg" class="story-flag" alt="NZ" />
+          </div>
+          <div class="story-body">
+            <h4>Amali Fernando</h4>
+            <div class="story-meta"><i class="fa-solid fa-location-dot"></i> Family PR – Auckland, New Zealand</div>
+            <p>"Our whole family migrated to New Zealand through their family sponsorship. Professional, transparent,
+              and truly caring. Best decision ever!"</p>
+            <div class="story-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="story-card fade-in">
+          <div class="story-banner" style="background-image: url(img/„Der\ ehrliche\ Kampf\ mit\ dem\ Hochstapler-Syndrom“.jpg);   background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;">
+            <img src="https://flagcdn.com/de.svg" class="story-flag" alt="Germany" />
+          </div>
+          <div class="story-body">
+            <h4>Chamara Bandara</h4>
+            <div class="story-meta"><i class="fa-solid fa-location-dot"></i> IT Professional – Berlin, Germany</div>
+            <p>"The Europe visa process felt impossible until Apex-Trust-Ardent stepped in. I'm now working as a senior
+              developer in Germany with a Blue Card!"</p>
+            <div class="story-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Trusted immigration consultancy helping you achieve your dream of living, studying, and working abroad.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>About</h5>
+          <ul>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#success">Success Stories</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="canada.html">Canada Immigration</a></li>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="legal.html">Legal Services</a></li>
+            <li><a href="consultation.html">Book Consultation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i>info@apextrust-ardent.com</li>
+            <li><i class="fa-solid fa-location-dot"></i>Kollupitiya, Colombo 03</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+        <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👋 Want to know more about our team or success stories? Ask me anything!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>

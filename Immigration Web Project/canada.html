@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canada Immigration – Apex-Trust-Ardent</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+      <link rel="icon" type="image/png" href="img/logo2.png">
+</head>
+
+<body>
+
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="plane">
+        <i class="fa-solid fa-plane"></i>
+      </div>
+      <div class="runway"></div>
+      <p>Preparing Your Journey...</p>
+    </div>
+  </div>
+
+ <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="img/logo.png" alt="Apex-Trust-Ardent Logo">
+          </div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">Apex-Trust-Ardent</span>
+          <span class="logo-sub">Immigration Inc.</span>
+        </div>
+      </a>
+      <div class="nav-search"><input type="text" id="searchInput" placeholder="Search services..."
+          onkeyup="searchServices(event)" /><button onclick="triggerSearch()"><i
+            class="fa-solid fa-search"></i></button>
+        <div id="searchResults" class="search-dropdown"></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="canada.html" class="active">Canada</a></li>
+        <li><a href="other-countries.html">Other Countries</a></li>
+        <li><a href="legal.html">Legal Services</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="consultation.html" class="nav-cta">Book Consultation</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"
+            id="themeIcon"></i></button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero" style="position:relative; overflow:hidden; height:60vh; display:flex; align-items:center;">
+
+    <!-- Blurred Background -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background-image:url('img/Canada Delays Opening Of Parents and Grandparents Program, Blaming Coronavirus - Canada Immigration and Visa Information_ Canadian Immigration Services and Free Online Evaluation_.jpg');
+    background-size:cover;
+    background-position:center;
+    filter:blur(3px);
+    transform:scale(1.1);
+  "></div>
+
+    <!-- Dark overlay for better text visibility -->
+    <div style="
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+  "></div>
+
+    <!-- Content -->
+    <div class="container" style="position:relative; color:#fff;">
+
+      <h1 style="display:flex; align-items:center; gap:12px;">
+        <img src="https://flagcdn.com/ca.svg" style="height:42px;border-radius:4px;">
+        Canada Immigration
+      </h1>
+
+      <p class="hero-subtitle">
+        Explore Canada's leading immigration pathways – Express Entry, PNP, Student Visas, Family Sponsorship & more
+      </p>
+
+      <div class="breadcrumb">
+        <a href="index.html" style="color:#fff; text-decoration:underline;">Home</a> /
+        <span>Canada Immigration</span>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="service-detail">
+    <div class="container">
+      <div class="service-hero-card fade-in">
+        <h2 style="font-family:var(--font-heading);font-size:1.8rem;margin-bottom:14px">Canada – Your #1 Immigration
+          Destination</h2>
+        <p style="color:var(--text-muted);line-height:1.8">Canada is consistently ranked among the world's best
+          countries for immigrants. With a welcoming immigration policy, strong economy, and excellent quality of life,
+          Canada offers numerous pathways for skilled workers, students, and families. Apex-Trust-Ardent is a
+          RCIC-certified consultancy specializing in all Canadian immigration programs, with a 98% success rate and over
+          8,000 successful Canadian immigration cases.</p>
+      </div>
+
+      <!-- Recommend widget -->
+      <div class="recommend-widget fade-in">
+        <h3>🔍 Find Your Best Canada Immigration Pathway</h3>
+        <p style="color:var(--text-muted);margin-bottom:14px;font-size:0.875rem">Select what applies to you:</p>
+        <div class="recommend-options">
+          <div class="recommend-option" data-val="work">Skilled Worker</div>
+          <div class="recommend-option" data-val="student">Student</div>
+          <div class="recommend-option" data-val="family">Family Reunion</div>
+          <div class="recommend-option" data-val="nurse">Healthcare Worker / Nurse</div>
+          <div class="recommend-option" data-val="business">Business / Investor</div>
+        </div>
+        <div class="recommend-result"></div>
+      </div>
+
+      <div class="sub-services fade-in">
+        <div class="sub-service-card" id="express-entry">
+          <i class="fa-solid fa-rocket"></i>
+          <h4>Express Entry</h4>
+          <p>Points-based system for skilled workers. Includes Federal Skilled Worker, Canadian Experience Class &
+            Federal Skilled Trades. Average processing: 6 months.</p>
+        </div>
+        <div class="sub-service-card" id="provincial">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <h4>Provincial Nominee Program (PNP)</h4>
+          <p>Each province nominates candidates based on local labor market needs. Includes Ontario, BC, Alberta,
+            Atlantic streams and more.</p>
+        </div>
+        <div class="sub-service-card" id="student">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h4>Student Visa (Study Permit)</h4>
+          <p>Study at top Canadian universities and colleges. Post-Graduation Work Permit (PGWP) allows work after
+            graduation – leading to PR pathway.</p>
+        </div>
+        <div class="sub-service-card" id="family">
+          <i class="fa-solid fa-house-chimney-user"></i>
+          <h4>Family Sponsorship</h4>
+          <p>Sponsor your spouse, children, parents or grandparents to join you in Canada. Complete documentation and
+            appeal support provided.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-stethoscope"></i>
+          <h4>Healthcare Worker Migration</h4>
+          <p>Fast-track pathways for nurses, doctors, and healthcare professionals. High demand across all provinces
+            with quick processing.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-briefcase"></i>
+          <h4>Work Permit</h4>
+          <p>Employer-specific and Open Work Permits available. LMIA-based and exempt categories covered. Pathway to
+            permanent residency.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-building"></i>
+          <h4>Start-Up Visa</h4>
+          <p>For entrepreneurs with innovative business ideas. Connect with designated Canadian organizations and get PR
+            for your whole family.</p>
+        </div>
+        <div class="sub-service-card">
+          <i class="fa-solid fa-id-card"></i>
+          <h4>Citizenship Application</h4>
+          <p>After obtaining PR, we guide you through the citizenship application process including language testing and
+            residency requirements.</p>
+        </div>
+      </div>
+
+      <!-- Inquiry Form -->
+      <div class="inquiry-section" style="padding:40px 0">
+        <div class="inquiry-grid fade-in">
+          <div class="inquiry-info">
+            <h3>Inquire About Canada Immigration</h3>
+            <p style="color:var(--text-muted)">Have questions? Send us your details and our certified consultants will
+              get back to you within 24 hours.</p>
+            <div class="contact-items">
+              <div class="contact-item"><i class="fa-solid fa-phone"></i>
+                <div><strong>Call Us</strong><span>+94 11 234 5678</span></div>
+              </div>
+              <div class="contact-item"><i class="fa-solid fa-envelope"></i>
+                <div><strong>Email</strong><span>canada@apextrust-ardent.com</span></div>
+              </div>
+              <div class="contact-item"><i class="fa-brands fa-whatsapp"></i>
+                <div><strong>WhatsApp</strong><span>+94 77 234 5678</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="form-card">
+            <form id="canadaForm">
+              <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"
+                  required /></div>
+              <div class="form-group"><label>Email *</label><input type="email" placeholder="your@email.com" required />
+              </div>
+              <div class="form-group"><label>Phone</label><input type="tel" placeholder="+94 77 XXX XXXX" /></div>
+              <div class="form-group"><label>Service of Interest *</label>
+                <select required>
+                  <option value="">Select service</option>
+                  <option>Express Entry</option>
+                  <option>Provincial Nominee Program</option>
+                  <option>Student Visa</option>
+                  <option>Family Sponsorship</option>
+                  <option>Healthcare Worker Migration</option>
+                  <option>Work Permit</option>
+                  <option>Start-Up Visa</option>
+                  <option>Citizenship</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Message</label><textarea
+                  placeholder="Describe your situation or ask a question..."></textarea></div>
+              <div class="form-group">
+                <label>Upload CV / Documents</label>
+                <div class="file-upload">
+                  <input type="file" multiple accept=".pdf,.doc,.docx" />
+                  <div class="file-upload-label"><i class="fa-solid fa-upload"></i> Click to upload CV or documents
+                    (PDF, DOC)</div>
+                </div>
+              </div>
+            </form>
+            <button class="submit-btn" onclick="submitForm('canadaForm','canadaSuccess')">Submit Inquiry <i
+                class="fa-solid fa-paper-plane"></i></button>
+            <div class="form-success" id="canadaSuccess">✓ Inquiry submitted successfully! We'll contact you within 24
+              hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">FAQ</span>
+        <h2>Canada Immigration FAQs</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">What is Express Entry and how does it work? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Express Entry is Canada's points-based immigration system using the
+              Comprehensive Ranking System (CRS). Candidates are ranked based on age, education, language skills, and
+              work experience. Draws are held regularly where top-ranked candidates receive Invitations to Apply (ITA)
+              for permanent residency. The minimum CRS score varies with each draw.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">How long does Canada PR take to process? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Express Entry applications are typically processed within 6 months after
+              receiving an ITA. PNP streams may take 12–18 months. Processing times vary based on completeness of
+              application and background checks.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can I bring my family to Canada with me? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! Most PR pathways allow you to include your spouse/partner and dependent
+              children in the application. Once you have PR, you can also sponsor your parents and grandparents through
+              the Family Sponsorship program.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What English language tests are accepted for Canada immigration? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Canada accepts IELTS General Training, CELPIP (for English), and TEF Canada or
+              TCF Canada (for French). For Express Entry, most streams require CLB 7 or higher. Our consultants will
+              advise the right test and target scores based on your pathway.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is credential assessment (ECA) mandatory? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes, for Express Entry (Federal Skilled Worker and Canadian Experience Class),
+              a foreign credential assessment by a designated organization (like WES, IQAS) is mandatory. It confirms
+              your education is equivalent to Canadian standards and adds CRS points.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What is the cost of Canada immigration services at Apex-Trust-Ardent? <i
+              class="fa-solid fa-plus"></i></button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We offer a free initial consultation to assess your eligibility. Our service
+              fees are transparent and competitive, covering full documentation, application preparation, and follow-up.
+              Government filing fees are separate. Contact us for a detailed fee breakdown based on your specific
+              pathway.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="logo-text"><span class="logo-main">Apex-Trust-Ardent</span><span class="logo-sub">Immigration
+                Inc.</span></div>
+          </div>
+          <p>Leading immigration consultancy helping you achieve your global dreams.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Canada Services</h5>
+          <ul>
+            <li><a href="#express-entry">Express Entry</a></li>
+            <li><a href="#provincial">PNP</a></li>
+            <li><a href="#student">Student Visa</a></li>
+            <li><a href="#family">Family Sponsorship</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Other Services</h5>
+          <ul>
+            <li><a href="other-countries.html">Other Countries</a></li>
+            <li><a href="legal.html">Legal Services</a></li>
+            <li><a href="consultation.html">Consultation</a></li>
+            <li><a href="career.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-phone"></i>+94 11 234 5678</li>
+            <li><i class="fa-solid fa-envelope"></i>info@apextrust-ardent.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Apex-Trust-Ardent Immigration Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()"><i class="fa-solid fa-chevron-up"></i></button>
+  <div class="chatbot-bubble" id="chatbotBubble" onclick="toggleChatbot()"><i class="fa-solid fa-comments"></i></div>
+  <div class="chatbot" id="chatbot">
+    <div class="chat-header">
+      <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div><strong>Ardent AI</strong><span class="chat-status">Online</span></div><button onclick="toggleChatbot()"><i
+          class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">👋 Ask me anything about Canada immigration!</div>
+      </div>
+    </div>
+    <div class="chat-input"><input type="text" id="chatInput" placeholder="Type your question..."
+        onkeypress="chatEnter(event)" /><button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+
+</html>
